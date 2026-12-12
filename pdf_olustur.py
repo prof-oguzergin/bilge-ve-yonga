@@ -543,7 +543,19 @@ SERI_BILGI = [
     ("Hız ve Güç",            "2", (0.85, 0.45, 0.15)),
     ("Buyrukların Dünyası",   "3", (0.30, 0.65, 0.30)),
     ("İşlemcinin İçi",        "4", (0.54, 0.31, 0.75)),
+    ("Durmayan Tezgâh",       "5", (0.10, 0.62, 0.62)),
 ]
+
+# Klasoru Drive'da duran ama henuz YAYIMLANMAMIS kitaplar. Baska bir kitabin
+# PDF'i uretilirken seri sayfasinda ve "Tum Maceralar" sayfasinda gorunmezler;
+# yalnizca kendi PDF'lerinde gorunurler. 12 Aralik 2026'da 3.01a yeniden
+# uretilince onay bekleyen 2.2a ve 2.2b'nin kapaklari "Tum Maceralar"
+# sayfasina sizdi. Kitap yayimlaninca numarasi buradan silinir.
+YAYIMLANMAMIS = {"2.2a", "2.2b", "5.1"}
+
+
+def _gorunur(no: str, current_kitap_no: str) -> bool:
+    return no not in YAYIMLANMAMIS or no == current_kitap_no
 
 ACIKLAMALAR = {
     '1.1a': 'Silisyumdan yonga nasıl yapılır?',
@@ -711,6 +723,8 @@ def draw_seri_page(c: canvas.Canvas, current_kitap_no: str):
     # Yayımlanmış kitaplar (kapak görseli olanlar); mevcut kitap kapaksız olsa da listeye girer
     yayinda = []
     for no, title, desc in seri["kitaplar"]:
+        if not _gorunur(no, current_kitap_no):
+            continue
         kapak = _kapak_yolu(no)
         if kapak or no == current_kitap_no:
             yayinda.append((no, title, desc, kapak))
@@ -793,7 +807,8 @@ def draw_seriler_ozet_page(c: canvas.Canvas, current_kitap_no: str):
     # Yayımlanmış serileri topla (en az bir kapağı olanlar)
     yayin_seriler = []
     for seri in ALT_SERILER:
-        kapaklar = [(no, title, _kapak_yolu(no)) for (no, title, desc) in seri["kitaplar"]]
+        kapaklar = [(no, title, _kapak_yolu(no)) for (no, title, desc) in seri["kitaplar"]
+                    if _gorunur(no, current_kitap_no)]
         kapaklar = [(no, title, k) for (no, title, k) in kapaklar if k]
         if kapaklar:
             yayin_seriler.append((seri, kapaklar))
