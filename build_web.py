@@ -2032,5 +2032,16 @@ if __name__ == '__main__':
     build_index()
     build_sw()
     print(f'index.html + {len(BOOKS)} okuyucu + {len(BOOKS)} EPUB, {total} sayfa toplam')
+    # Resimsiz PDF denetimi. pdf_olustur kareleri yalniz .png olarak arar;
+    # depoda kareler .jpg oldugu icin PDF depo klasorunde uretilirse hata
+    # vermeden salt metin cikar (Eylul 2026'da Cilt 2'nin on kitabi ile
+    # 3.01a boyle yayimlandi, 12 Aralik'ta fark edildi). Resimli kitap PDF'i
+    # en az 2,8 MB, resimsizi 0,7 MB dolayinda.
+    for folder, no, title, sub, glow in BOOKS:
+        ad = find_pdf(REPO / folder)
+        if ad and (REPO / folder / ad).stat().st_size < 1_500_000:
+            UYARILAR.append('%s: PDF %d KB, RESIMSIZ olabilir. PDF Drive '
+                            'klasorunde uretilip buraya kopyalanmali.'
+                            % (folder, (REPO / folder / ad).stat().st_size // 1024))
     for u in UYARILAR:
         print('  UYARI  ' + u)
