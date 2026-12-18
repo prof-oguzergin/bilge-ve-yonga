@@ -57,6 +57,10 @@ IMG_JPEG_Q   = 80                 # JPEG sıkıştırma kalitesi
 # yeni satırda başlar, başına karakter simgesi gelir, söz konuşanın renginde
 # yazılır. Öntanımlı KAPALI; BY_KONUSAN=1 ortam değişkeniyle açılır.
 KONUSAN_BANT = os.environ.get("BY_KONUSAN") == "1"
+# PDF'i her kurulumda konuşan gösterimiyle üretilen kitaplar (kitap numarası).
+# 5.1 bu gösterimle yayımlandı (18 Aralık 2026); öteki kitaplar için karar bekliyor.
+KONUSAN_KITAPLAR = {"5.1"}
+_KONUSAN_BU_KITAP = False
 # Koyu bandın üstünde okunacak açık tonlar (sitedeki gül, mavi, morun açıkları)
 KONUSAN_RENK = {"B": (1.00, 0.74, 0.82), "Y": (0.62, 0.85, 1.00), "D": (0.86, 0.77, 1.00)}
 KONUSAN_ZEMIN = {"B": (0.97, 0.79, 0.75), "Y": (0.81, 0.90, 0.95)}
@@ -369,7 +373,7 @@ def draw_text_band(c: canvas.Canvas, text: str, etiketli: str = None):
     """
     if not text:
         return
-    if KONUSAN_BANT and etiketli and re.search(r"\{[BYD]\}", etiketli):
+    if (KONUSAN_BANT or _KONUSAN_BU_KITAP) and etiketli and re.search(r"\{[BYD]\}", etiketli):
         _konusan_bandi(c, etiketli, 30, PAGE_W - 2 * 30, 12)
         return
 
@@ -698,7 +702,7 @@ SERI_BILGI = [
 # yalnizca kendi PDF'lerinde gorunurler. 12 Aralik 2026'da 3.01a yeniden
 # uretilince onay bekleyen 2.2a ve 2.2b'nin kapaklari "Tum Maceralar"
 # sayfasina sizdi. Kitap yayimlaninca numarasi buradan silinir.
-YAYIMLANMAMIS = {"2.2a", "2.2b", "5.1"}
+YAYIMLANMAMIS = {"2.2a", "2.2b"}
 
 
 def _gorunur(no: str, current_kitap_no: str) -> bool:
@@ -1050,6 +1054,8 @@ def build_pdf(kitap_dir: Path):
     meta, pages = parse_md(md_path)
     # Yeni format: kitap1.06-... → "1.6", eski format: kitap01-... → "1" (→ "1.1")
     m = re.search(r"kitap(\d+)\.(\d+)([a-z]?)", kitap_dir.name)
+    global _KONUSAN_BU_KITAP
+    _KONUSAN_BU_KITAP = bool(m) and f"{m.group(1)}.{int(m.group(2))}{m.group(3)}" in KONUSAN_KITAPLAR
     if m:
         # Sondaki harf de numaranın parçası: 1.02b → "1.2b". Atılırsa seri
         # listesindeki kayıtla eşleşmiyor ve vurgu çerçevesi çizilmiyor.

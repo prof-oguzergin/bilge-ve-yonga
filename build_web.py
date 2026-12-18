@@ -94,6 +94,11 @@ SERIES = {
     '4': ('İşlemcinin İçi',
           'İşlemcinin kapağını açıyoruz: toplayan, taşıyan ve herkese işaret veren parçalar.',
           '#8A4FC0'),
+    # 5. seri CAMGOBEGI-YESIL kimliktedir (acik turkuazdan koyu petrole).
+    # Ilk kitap 18 Aralik 2026'da yayimlandi; kitaplar tek tek eklenecek.
+    '5': ('Durmayan Tezgâh',
+          'Sıra sıra dizilen işler hiç beklemeden akar: boru hattı. Bu serinin kitapları tek tek geliyor.',
+          '#199E99'),
 }
 
 # (klasor, no, baslik, alt-baslik, vurgu-renk)
@@ -221,6 +226,9 @@ BOOKS = [
     ('kitap4.11-bir-seferde-kac-bit', '4.11', 'Bir Seferde Kaç Bit?',
      'Sözcük boyu ve adres yolu: bir seferde ne kadarı taşınır, kaç göze ulaşılır',
      '#241046'),
+    ('kitap5.01-durmayan-tezgah', '5.1', 'Durmayan Tezgâh',
+     'Boru hattı: biri bitmeden öbürüne başlamak; tek iş hızlanmaz, biten iş çoğalır',
+     '#22ADA6'),
 ]
 
 
@@ -1872,7 +1880,6 @@ CILTLER = {
 # Yol haritasindaki ciltler (`_notlar/seri-yol-haritasi.md`). Renkler
 # yayimlanmis dort cildin renk cemberinde bos biraktigi yerlerden secildi.
 GELECEK_CILTLER = [
-    ('5', 'Durmayan Tezgâh', 'Sıra sıra dizilen işler hiç beklemeden akar', '#199e99'),
     ('6', 'Yakın Raf, Uzak Depo', 'Bilgisayar en çok kullandığını nerede saklar?', '#cc3d42'),
     ('7', 'Gözler, Kulaklar ve Eller', 'Bilgisayar dışarıyı nasıl duyar, dışarıya nasıl dokunur?', '#d64594'),
     ('8', 'Hep Birlikte', 'Bir işi bölüşmenin kuralları ve karışıklıkları', '#4c57bd'),
@@ -1883,8 +1890,9 @@ GELECEK_CILTLER = [
 def build_gelecek():
     """Gelecek ciltler seridi. Baglanti ve tarih verilmez."""
     p = ['  <div class="gelecek">',
-         '    <p class="gelecek-not">Seri burada bitmiyor. Ders kitabının '
-         'bölüm sırasını izleyen beş cilt daha planlandı.</p>',
+         '    <p class="gelecek-not">Seri burada bitmiyor. Beşinci cildin '
+         'kitapları tek tek yayımlanıyor; ders kitabının bölüm sırasını '
+         'izleyen dört cilt daha planlandı.</p>',
          '    <ul class="gelecek-liste">']
     for no, ad, ozet, renk in GELECEK_CILTLER:
         p.append('      <li style="--accent:{}">'

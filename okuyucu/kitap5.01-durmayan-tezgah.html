@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilge ve Yonga — Durmayan Tezgâh</title>
+<link rel="icon" href="../amblem.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../amblem-32.png?v=2">
+<link rel="apple-touch-icon" href="../amblem-180.png?v=2">
+<link rel="manifest" href="../manifest.json">
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){});});}</script>
+<!-- BVY-TELIF-BASLANGIC -->
+<script src="../kunye.js" defer></script>
+<!-- Olcum: izne bagli, varsayilan KAPALI. Sartname bolum J. -->
+<script src="../olcum-tercihi.js" defer></script>
+<!-- BVY-TELIF-BITIS -->
+<meta name="theme-color" content="#0C1226">
+<script>try{var _t=localStorage.getItem('theme');if(_t)document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<style>
+@font-face{font-family:"Andika";src:url("../fontlar/Andika-Regular.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Andika";src:url("../fontlar/Andika-Bold.woff2") format("woff2");
+  font-weight:700;font-style:normal;font-display:swap}
+:root{
+  /* Varsayılan: karanlık (ana sayfadaki seçim localStorage ile devralınır) */
+  --paper:#FBF2E1; --paper-ink:#33294A;
+  --glow:#159FCB; --amber:#F3AC2E; --coral:#F16A50;
+  --ground:#0C1226; --stage:#121b38; --chrome:#EAF0F6; --chrome-soft:#9AA6C6;
+  --edge:rgba(180,200,240,.16); --shadow:rgba(0,0,0,.5);
+  --ff-disp:"Segoe UI",Verdana,system-ui,sans-serif;
+  /* Gövde fontu Andika: SIL'in okuma öğrenenler için tasarladığı, harfleri
+     bilerek ayrılmış (I/İ/ı/l/1, G/C/Ç), tek katlı a ve g'li font. Georgia
+     okunaklıydı ama yetişkin kitabı harfleriydi; bir okur çocuğunun harfleri
+     karıştırdığını yazınca değiştirildi. OFL, siteye gömülebiliyor. */
+  --ff-body:"Andika","Georgia",serif;
+  /* Kağıt kartın içinde kullanılan renkler. Arayüz renkleri (--chrome)
+     karanlık temada neredeyse beyaz; krem kağıt üzerinde okunmuyordu. */
+  --kagit-koyu:#2A2340; --kagit-solgun:#6A6180;
+  --kagit-cizgi:rgba(51,41,74,.22);
+  --kehribar-koyu:#9C5A12; --parlak-koyu:#0C7699;
+}
+:root[data-theme="light"]{ --ground:#E7EEF3; --stage:#F3ECDD; --chrome:#182253; --chrome-soft:#5A6382;
+  --edge:rgba(24,34,83,.14); --shadow:rgba(24,34,83,.20); }
+:root[data-theme="dark"]{ --ground:#0C1226; --stage:#121b38; --chrome:#EAF0F6; --chrome-soft:#9AA6C6;
+  --edge:rgba(180,200,240,.16); --shadow:rgba(0,0,0,.5); }
+
+*{box-sizing:border-box}
+body{margin:0}
+.reader{
+  min-height:100vh; color:var(--chrome);
+  font-family:var(--ff-disp);
+  display:flex; flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1200px 720px at 16% 10%, rgba(21,159,203,.11), transparent 62%),
+    radial-gradient(1100px 820px at 86% 92%, rgba(241,106,80,.10), transparent 62%),
+    var(--ground);
+}
+.progress{height:4px; background:transparent}
+.progress i{display:block; height:100%; background:linear-gradient(90deg,var(--glow),var(--amber));
+  width:0; transition:width .35s ease}
+
+.bar{display:flex; align-items:center; gap:clamp(12px,1.2vw,20px);
+  padding:clamp(14px,1.2vw,22px) clamp(20px,2vw,40px)}
+.back{display:inline-flex; align-items:center; text-decoration:none; font-weight:700;
+  font-size:clamp(.82rem,.9vw,1.08rem); color:var(--chrome-soft);
+  border:1.5px solid var(--edge); border-radius:999px; padding:.5em .9em; transition:.16s}
+.back:hover{border-color:var(--glow); color:var(--glow)}
+.brand{display:flex; align-items:baseline; gap:9px; font-weight:700; letter-spacing:.02em;
+  font-size:clamp(1rem,1.05vw,1.4rem)}
+.brand b{color:var(--glow)} .brand span{color:var(--chrome-soft);
+  font-size:clamp(.82rem,.85vw,1.08rem); font-weight:600}
+.count{margin-left:auto; font-variant-numeric:tabular-nums; font-weight:700;
+  color:var(--chrome-soft); font-size:clamp(.9rem,.95vw,1.2rem)}
+.dl{display:inline-flex; align-items:center; gap:.5em; text-decoration:none;
+  font-weight:700; font-size:clamp(.86rem,.92vw,1.14rem); color:var(--chrome);
+  border:1.5px solid var(--edge); padding:.55em 1em; border-radius:999px; background:transparent;
+  cursor:pointer; transition:.18s}
+.dl:hover{border-color:var(--glow); color:var(--glow)}
+.dl.calisiyor{border-color:var(--glow); color:var(--glow);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--glow) 22%, transparent)}
+.dl svg{width:1.15em;height:1.15em}
+.dl.vurgula{border-color:var(--glow); color:var(--glow); animation:vurgu 1.2s ease-in-out 4}
+@keyframes vurgu{50%{box-shadow:0 0 0 6px color-mix(in srgb, var(--glow) 35%, transparent)}}
+
+/* Ust cubuk dar ekranda sigmiyordu ve sayfayi yatay olarak 167 piksel
+   tasiriyordu. Uzun kitap adi artik kirpiliyor, indirme dugmeleri
+   kuculuyor, gerekirse cubuk saran duzene geciyor. */
+.bar{flex-wrap:wrap; min-width:0}
+.brand{min-width:0; flex:1 1 auto}
+.brand span:not(.kno){min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.count{flex:none}
+@media (max-width:640px){
+  .bar{gap:8px; padding:10px 12px}
+  .brand span:not(.kno){display:none}   /* kitap adi zaten kapakta yaziyor; rozet kalir */
+  .back{padding:.4em .7em; font-size:.78rem}
+  .count{font-size:.82rem}
+  .dl{padding:.45em .7em; font-size:.82rem}
+  .dl svg{width:1em; height:1em}
+}
+
+/* Uzun kart (Deneme Zamanı) ortalanınca ekranın üstüne taşıyor ve o
+   bölüm okunamıyordu. 'safe center' taşmayı üst kenardan kesmiyor,
+   overflow-y de gerekirse kaydırma veriyor. */
+.stage{flex:1; display:flex; align-items:center; align-items:safe center;
+  overflow-y:auto; justify-content:center;
+  padding:8px clamp(64px,6vw,110px) 14px; position:relative}
+.stage::before{content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(760px 560px at 50% 45%, rgba(255,241,214,.07), transparent 72%)}
+.arrow{position:absolute; top:50%; transform:translateY(-50%); z-index:6;
+  width:60px; height:60px; border-radius:50%; border:none; cursor:pointer;
+  background:var(--stage); color:var(--chrome); box-shadow:0 6px 22px var(--shadow);
+  font-size:1.9rem; line-height:1; display:grid; place-items:center; transition:.16s}
+.arrow.prev{left:clamp(10px,2vw,28px)} .arrow.next{right:clamp(10px,2vw,28px)}
+.arrow:hover:not(:disabled){background:var(--glow); color:#fff; transform:translateY(-50%) scale(1.08)}
+.arrow:disabled{opacity:.3; cursor:default}
+.arrow:focus-visible{outline:3px solid var(--amber); outline-offset:3px}
+
+.book{width:min(1760px,97vw); margin-inline:auto; position:relative; z-index:1}
+.slide{display:none}
+.slide.on{display:block; animation:fade .38s ease}
+@keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){ .slide.on{animation:none} .progress i{transition:none} }
+
+.spread{display:grid; grid-template-columns:minmax(0,1fr) clamp(300px,28vw,500px);
+  gap:clamp(20px,3vw,52px); align-items:center; justify-items:center}
+.spread .art{width:auto; height:auto; max-width:100%; max-height:72vh; aspect-ratio:16/9; margin:0}
+.spread .card{width:100%; margin:0}
+
+.art{width:100%; aspect-ratio:16/9; border-radius:18px; overflow:hidden;
+  box-shadow:0 16px 46px var(--shadow); background:#0002}
+.art img{width:100%; height:100%; object-fit:cover; display:block}
+
+.card{background:var(--paper); color:var(--paper-ink); position:relative;
+  border-radius:16px; padding:clamp(24px,2.4vw,40px) clamp(26px,2.6vw,46px);
+  box-shadow:0 10px 30px var(--shadow)}
+.spread .card{padding-bottom:clamp(46px,4vw,62px)}
+.eyebrow{font-family:var(--ff-disp); font-weight:800; font-size:.76rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--coral); margin:0 0 6px}
+.pageno{position:absolute; right:clamp(20px,2vw,32px); bottom:clamp(16px,1.6vw,24px);
+  font-family:var(--ff-disp); font-weight:800; font-size:.72rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--coral); background:rgba(241,106,80,.12);
+  padding:4px 12px; border-radius:999px}
+.card h2{font-family:var(--ff-disp); font-weight:800; font-size:clamp(1.35rem,1.8vw,1.85rem);
+  margin:0 0 16px; color:var(--paper-ink); text-wrap:balance; line-height:1.15}
+.card p,.card .metin{font-family:var(--ff-body); font-size:clamp(1.12rem,1.25vw,1.4rem); line-height:1.74;
+  margin:0; max-width:42ch}
+.card .term{font-style:normal; font-weight:600; color:#C24A18; font-family:var(--ff-disp)}
+/* Konusani ayirt etme: kaynak metinde {B} ve {Y} isaretleriyle belirtilir.
+   Turuncu terimlere, yesil buyruklara ayrildigi icin konusanlara gul ve
+   mavi verildi; ikisi de krem zeminde rahat okunuyor. */
+.card .say{font-style:normal}
+.card .say.b{color:#A03356}
+.card .say.y{color:#1D5C86}
+.card .say .who{display:inline-block; width:1.25em; height:1.25em; border-radius:50%;
+  vertical-align:-.28em; margin-right:.28em; object-fit:contain}
+/* Sira degisiminde replik yeni satirda baslar; simge cizgi gibi sola oturur. */
+.card .say.turn{display:inline}
+.card .ara{display:block; height:.5em}
+.card .say.b .who{background:#F7C9C0}
+.card .say.y .who{background:#CFE6F2}
+/* Ucuncu karakterler (Ayse Teyze, Murat Bey, Risko, Sisko, Islemci...) tek tek
+   portre tasimadigi icin tarafsiz bir konusma balonu simgesi ve mor murekkep
+   kullaniyor. Ad zaten metinde geciyor; simge "baskasi konusuyor" diyor. */
+.card .say.d{color:#6B3FA0}
+.card .say.d .who{background:none; padding:.06em}
+/* Replik icindeki terim, konusanin renginde ve koyu olur. Turuncu terim rengi
+   mavi/gul repligin icinde yabanci duruyordu (konusan renkleri sonradan
+   eklendi). Anlatim icindeki terim turuncu kalir. */
+.card .say .term{color:inherit; font-weight:800}
+.card .cmd{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace; font-size:.9em;
+  background:rgba(24,34,83,.07); color:#1F6F4A; padding:.08em .34em; border-radius:5px}
+.card .code{display:block; font-family:ui-monospace,"Cascadia Mono",Consolas,monospace; font-size:.84em;
+  background:rgba(24,34,83,.06); color:#22405F; padding:.6em .85em; border-radius:10px;
+  margin:.5em 0 0; white-space:pre; overflow-x:auto; line-height:1.5}
+
+.cover .art{aspect-ratio:16/9; max-height:84vh; width:auto; margin-inline:auto; position:relative}
+/* Katman sirasi onemli: perde ::after ile uretildigi icin agac sirasinda en
+   sondadir ve z-index verilmezse yazinin ustune biner, baslik solgun gorunur.
+   Bu yuzden resim 0, perde 1, yazi 2 katmaninda duruyor. */
+.cover .art img{position:relative; z-index:0}
+.cover .art::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg,transparent 34%,rgba(10,14,32,.55) 62%,rgba(8,11,26,.92) 100%);
+  border-radius:18px}
+.cover-tag{position:absolute; left:24px; bottom:22px; right:24px; z-index:2}
+.cover-tag .eyebrow{color:var(--amber); text-shadow:0 1px 3px #000, 0 2px 10px #000c}
+.cover-tag h1{font-family:var(--ff-disp); font-weight:800; color:#fff; margin:2px 0 0;
+  font-size:clamp(1.5rem,4vw,2.3rem); line-height:1.08;
+  text-shadow:0 1px 3px #000, 0 3px 18px #000e; text-wrap:balance}
+.cover-tag .csub{color:#fdf3df; font-family:var(--ff-body); font-style:italic;
+  margin:8px 0 0; font-size:1.02rem; text-shadow:0 1px 3px #000, 0 2px 12px #000d; max-width:44ch}
+
+.summary .card{margin:0 auto; max-width:940px}
+/* Telif satiri: md kuyrugunda tutarsizdi (26 kitapta vardi, 8'inde ayirici
+   yoktu ve ozet listesine madde olarak siziyordu, yildizlari da duz metin
+   goruunuyordu). Artik uretici yaziyor, listenin disinda ve sade. */
+.summary .telif{margin:22px 0 0; text-align:center; color:var(--paper-ink);
+  opacity:.55; font-size:.82rem; font-family:var(--ff-body)}
+.summary h2{color:var(--paper-ink); font-size:clamp(1.4rem,1.9vw,1.75rem);
+  display:flex; align-items:center; gap:10px; margin:0}
+.slist{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:14px}
+/* Deneme Zamanı: bölüm sonu soruları ve küçük etkileşimli alan.
+   Puan, süre ve hesap yok; yanıtlar tek dokunuşla açılıyor. */
+.dene-alt{margin:.2em 0 .6em; color:var(--kagit-solgun); font-size:.95rem}
+.dlist{font-family:var(--ff-body); font-size:clamp(1.04rem,1.15vw,1.2rem); line-height:1.6;
+  color:var(--kagit-koyu); padding-left:1.3em; margin:.4em 0 .8em}
+.dlist li{margin:.45em 0}
+.yanit{margin-top:26px; border-top:2px solid var(--kagit-cizgi); padding-top:16px}
+.yanit summary{cursor:pointer; font-family:var(--ff-disp); font-weight:800;
+  color:var(--kehribar-koyu); font-size:1rem; list-style:none; display:inline-flex;
+  align-items:center; gap:6px; padding:6px 14px; border-radius:999px;
+  border:1.5px solid color-mix(in srgb,var(--kehribar-koyu) 45%,transparent)}
+.yanit summary:hover{background:color-mix(in srgb,var(--kehribar-koyu) 10%,transparent)}
+.yanit .dlist{margin-top:12px}
+.yanit summary::-webkit-details-marker{display:none}
+.yanit summary::before{content:"\25B8  "}
+.yanit[open] summary::before{content:"\25BE  "}
+.dene{margin:12px 0 4px; padding:12px 10px; border:1px solid var(--kagit-cizgi); border-radius:18px;
+  background:color-mix(in srgb,var(--paper-ink) 4%,transparent)}
+/* Oran baştan bildiriliyor: geç yüklenirken sayfa zıplamasın. */
+.dene-afis{display:block; width:100%; max-width:520px; margin:6px auto 12px;
+  aspect-ratio:16/9; border-radius:16px}
+.card .dene-yonerge{margin:0 0 12px; max-width:none; font-size:.94rem; color:var(--kagit-solgun); text-align:center}
+.dene-tahta{display:flex; align-items:stretch; justify-content:center; gap:16px; flex-wrap:wrap}
+.dene-sol,.dene-sag{display:flex; flex-direction:column; align-items:center; justify-content:center}
+.dene-sag{min-width:150px; padding:10px 18px; border-radius:16px;
+  border:2px solid var(--kagit-cizgi); background:color-mix(in srgb,var(--paper-ink) 5%,transparent)}
+.card .dene-etiket{margin:0 0 8px; max-width:none; font-family:var(--ff-disp); font-size:.76rem;
+  letter-spacing:.05em; text-transform:uppercase; color:var(--kagit-solgun)}
+.dene-kutular{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+.dene-harfler{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:0 0 14px}
+.dene-harf{width:46px; height:46px; border-radius:12px; cursor:pointer; font-family:var(--ff-disp);
+  font-weight:800; font-size:1.05rem; color:var(--kagit-solgun); background:transparent;
+  border:2px solid var(--kagit-cizgi); transition:transform .12s, border-color .12s, color .12s}
+.dene-harf:hover{transform:translateY(-2px)}
+.dene-harf.secili{border-color:var(--parlak-koyu); color:var(--parlak-koyu); transform:translateY(-2px)}
+.dene-bitler{display:flex; gap:5px; justify-content:center; flex-wrap:wrap}
+.dene-bit{width:30px; height:38px; border-radius:9px; display:flex; align-items:center;
+  justify-content:center; font-family:var(--ff-disp); font-weight:800; font-size:1.15rem;
+  background:transparent; border:2px solid var(--kagit-cizgi); color:var(--kagit-solgun)}
+.dene-bit.acik{border-color:var(--parlak-koyu); color:var(--parlak-koyu); transform:translateY(-2px)}
+.dene-harf-buyuk{font-size:2.6rem}
+.card .dene-not{margin:14px 0 0; max-width:none; text-align:center; font-size:.86rem;
+  color:var(--kagit-solgun)}
+@media (max-width:520px){ .dene-bit{width:26px; height:34px} .dene-harf{width:42px; height:42px} }
+.dene-kutu{width:66px; height:78px; border-radius:14px; cursor:pointer;
+  border:2px solid var(--kagit-cizgi); background:transparent; color:var(--kagit-solgun);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  font-family:var(--ff-disp); transition:transform .15s, border-color .15s, color .15s}
+.dene-kutu .bit{font-size:1.8rem; font-weight:800; line-height:1}
+.dene-kutu .agirlik{font-size:.72rem; opacity:.7}
+/* Dar ekranda dört kutucuk tek satırda kalsın; sarınca üçe bir bölünüyordu. */
+@media (max-width:520px){ .dene-kutular{gap:8px} .dene-kutu{width:58px; height:70px} }
+/* Kapi denemesinin GIRIS kutucuklari, cikistaki kutucukla ayni dile
+ * getirildi (okur onerisi, 16 Agu 2026): deger yazisi sonmusken cerceveli
+ * ve solgun, yanikken kehribar zeminli; giris ile cikis simetrik okunuyor.
+ * Kural yalnizca .dene-girisler icine baglandi. Ayni .dene-kutu sinifi
+ * basamak denemesinde de kullaniliyor; oradaki bes kutu genisletilirse
+ * dar ekranda alt satira sariyor (kodda daha once duzeltilmis bir kusur).
+ * Genislik burada 66'dan 92'ye cikiyor, cunku deger yazisi sayi kipinde
+ * "kapali (0)" oluyor ve cerceveye sigmiyor. */
+.dene-girisler .dene-kutu{width:92px; height:82px; gap:5px}
+.dene-girisler .dene-kutu .agirlik{font-size:.72rem; font-weight:800; line-height:1.25;
+  white-space:nowrap; opacity:1; padding:2px 9px; border-radius:999px;
+  border:1.5px solid var(--kagit-cizgi); color:var(--kagit-solgun); background:transparent;
+  transition:border-color .15s, color .15s, background .15s}
+.dene-girisler .dene-kutu.acik .agirlik{border-color:var(--kehribar-koyu); color:#3A2400;
+  background:var(--amber)}
+@media (max-width:520px){ .dene-girisler .dene-kutu{width:86px; height:78px}
+  .dene-girisler .dene-kutu .agirlik{font-size:.66rem; padding:2px 7px} }
+.dene-kutu.acik{border-color:var(--parlak-koyu); color:var(--parlak-koyu); transform:translateY(-3px)}
+.card .dene-sonuc{margin:0; max-width:none; font-family:var(--ff-disp); font-weight:800; line-height:1;
+  font-size:clamp(2.4rem,4.6vw,3.2rem); color:var(--parlak-koyu)}
+/* Kapi denemesi */
+.dene-kapi-duzen{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap}
+.dene-girisler{display:flex; flex-direction:column; gap:16px}
+.dene-sema{width:min(240px,44vw); height:auto; overflow:visible}
+.dene-sema .tel{fill:none; stroke:var(--kagit-cizgi); stroke-width:4; stroke-linecap:round}
+.dene-sema .tel.canli{stroke:var(--parlak-koyu)}
+.dene-sema .govde{fill:none; stroke:var(--kagit-koyu); stroke-width:4; stroke-linejoin:round}
+@media (max-width:520px){ .dene-sema{width:min(200px,60vw)} .dene-girisler{gap:10px} }
+.dene-secim{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:0 0 14px}
+.dene-secim button{font-family:var(--ff-disp); font-weight:800; font-size:.82rem; letter-spacing:.04em;
+  padding:8px 14px; border-radius:999px; cursor:pointer; background:transparent;
+  border:1px solid var(--kagit-cizgi); color:var(--kagit-solgun)}
+.dene-secim button.secili{border-color:var(--parlak-koyu); color:var(--parlak-koyu)}
+.dene-lamba{margin:0; font-size:2.6rem; line-height:1; filter:grayscale(1) opacity(.4);
+  transition:filter .18s ease}
+/* Yanan sey lamba olsun. Okur, cikis hucresinin tamaminin renk degistirmesini
+ * onermisti; hucreyi boyamak ayni bilgiyi dorduncu kez soylemek ve devre
+ * benzetmesini bulandirmak olurdu (yanan sey lambadir, bolme degil). Bunun
+ * yerine lambanin kendisine isik halesi verildi. */
+.dene-lamba.yanik{filter:drop-shadow(0 0 8px var(--amber))
+  drop-shadow(0 0 20px color-mix(in srgb,var(--amber) 55%,transparent))}
+/* Cikis kutucugu iki durumda ayni gorunuyordu, yalnizca ampul emojisi
+ * degisiyordu; okur "isigin yandigi daha belli olsun" diye bildirdi
+ * (16 Agu 2026). Kutucuk artik girislerdeki .dene-kutu diliyle uyumlu:
+ * sonmusken solgun cerceve, yanikken kehribar zemin. */
+.card .dene-cikis{margin:.4em auto 0; max-width:none; font-family:var(--ff-disp); font-weight:800;
+  font-size:1.05rem; text-align:center; color:var(--kagit-solgun);
+  display:inline-block; padding:3px 14px; border:2px solid var(--kagit-cizgi);
+  border-radius:999px; background:transparent;
+  transition:border-color .15s, color .15s, background .15s}
+.card .dene-cikis.yanik{border-color:var(--kehribar-koyu); color:#3A2400;
+  background:var(--amber)}
+.card .dene-ipucu{margin:12px 0 0; max-width:none; text-align:center; font-size:.9rem;
+  min-height:1.2em; color:var(--kehribar-koyu)}
+.slist li{font-family:var(--ff-body); font-size:clamp(1.06rem,1.2vw,1.22rem); line-height:1.55;
+  padding-left:14px; border-left:3px solid var(--amber)}
+.slist li b{font-family:var(--ff-disp)}
+
+/* min-width:0 sart: esnek kutu icindeki oge bunsuz icerigin altina kuculemez,
+   serit de sayfayi yatay olarak genisletir (telefonda 190 piksel tasma). */
+.strip{display:flex; gap:10px; overflow-x:auto; padding:14px 20px 20px;
+  scroll-behavior:smooth; min-width:0;
+  /* Kucuk resimler sayfaya ortalanir. "safe" onemli: seritten tasan kitaplarda
+     ortalama yerine soldan hizalamaya doner, yoksa bastaki kareler kaydirmayla
+     bile erisilemez hale gelir. Desteklemeyen tarayicida ikinci satir gecerli
+     olur ve davranis eskisi gibi kalir. */
+  justify-content:flex-start;
+  justify-content:safe center}
+.strip::-webkit-scrollbar{height:8px}
+.strip::-webkit-scrollbar-thumb{background:var(--edge); border-radius:8px}
+.thumb{flex:none; width:104px; aspect-ratio:16/9; border-radius:9px; overflow:hidden;
+  border:2.5px solid transparent; cursor:pointer; background:var(--stage); padding:0;
+  position:relative; transition:.16s; opacity:.6}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.thumb.sum{display:grid; place-items:center; color:var(--chrome-soft); font-size:1.5rem}
+.thumb:hover{opacity:1}
+.thumb.on{opacity:1; border-color:var(--amber); transform:translateY(-3px)}
+.thumb .n{position:absolute; left:5px; top:4px; font-size:.62rem; font-weight:800;
+  color:#fff; background:#0009; border-radius:5px; padding:1px 5px; font-variant-numeric:tabular-nums}
+
+.hint{text-align:center; color:var(--chrome-soft); font-size:clamp(.8rem,.85vw,1.02rem);
+  padding:0 0 clamp(16px,1.4vw,24px)}
+.hint kbd{font-family:var(--ff-disp); border:1px solid var(--edge); border-bottom-width:2px;
+  border-radius:5px; padding:1px .5em; font-size:.86em}
+
+/* kitap numarasi rozeti (ust bar) */
+.brand .kno{background:var(--accent); color:#fff; font-family:var(--ff-disp); font-weight:800;
+  font-size:clamp(.72rem,.8vw,.98rem); padding:3px 11px; border-radius:999px; letter-spacing:.02em}
+
+/* onceki/sonraki kitap gezinmesi */
+.booknav{display:flex; align-items:stretch; justify-content:center; gap:12px;
+  padding:2px clamp(20px,2vw,40px) 12px; flex-wrap:wrap}
+.bn{flex:1 1 0; max-width:360px; display:flex; flex-direction:column; gap:2px; text-decoration:none;
+  border:1.5px solid var(--edge); border-radius:14px; padding:11px 18px; background:transparent;
+  color:var(--chrome); transition:transform .16s, border-color .16s, box-shadow .16s}
+.bn span{font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--chrome-soft)}
+.bn b{font-family:var(--ff-disp); font-weight:800; font-size:clamp(.9rem,1vw,1.08rem); line-height:1.15}
+.bn.next{text-align:right}
+.bn:hover{border-color:var(--accent); transform:translateY(-2px); box-shadow:0 10px 24px -14px var(--accent)}
+.bn:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.bn.home{flex:0 0 auto; align-self:center; max-width:none; justify-content:center;
+  border-radius:999px; color:var(--chrome-soft); font-weight:700; padding:11px 20px}
+.bn.home b{font-size:.92rem}
+.bn.disabled{flex:1 1 0; max-width:360px; border:1.5px dashed var(--edge); opacity:.3; pointer-events:none}
+@media (max-width:640px){ .bn{flex-basis:44%} .bn.home{order:-1; flex-basis:100%} }
+
+/* gorus bildirme */
+.gorus{text-align:center; padding:4px clamp(20px,2vw,40px) 22px}
+.gorus a{display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+  border:1.5px solid var(--edge); border-radius:999px; padding:9px 20px;
+  color:var(--chrome-soft); font-weight:700; font-size:.9rem;
+  transition:border-color .16s, color .16s, transform .16s}
+.gorus a:hover{border-color:var(--accent); color:var(--chrome); transform:translateY(-1px)}
+.gorus a:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.gorus p{margin:8px 0 0; color:var(--chrome-soft); font-size:.78rem; opacity:.8}
+
+@media (max-width:880px){
+  .stage{padding:8px 16px 12px}
+  .spread{grid-template-columns:1fr; gap:0}
+  .spread .art{width:100%; height:auto; max-width:none; max-height:none; aspect-ratio:16/9}
+  .spread .card{width:92%; max-width:none; margin:-26px auto 0}
+}
+@media (max-width:640px){
+  .arrow{position:fixed; top:auto; bottom:86px; transform:none; width:52px; height:52px; font-size:1.6rem}
+  .arrow.prev{left:12px} .arrow.next{right:12px}
+  .arrow:hover:not(:disabled){transform:scale(1.06)}
+  .stage{padding:4px 10px 10px}
+  .spread .card{width:100%; padding:20px 22px 22px}
+  .card p,.card .metin{max-width:none}
+  .cover .art{max-height:68vh}
+}
+</style>
+<!-- BVY-TELIF-BASLANGIC -->
+<meta name="author" content="Prof. Dr. Oğuz Ergin">
+<meta name="copyright" content="© 2026 Prof. Dr. Oğuz Ergin. Tüm eserler CC BY-NC-ND 4.0 lisansı ile açık erişime sunulmuştur. Lisansın kapsamadığı tüm haklar saklıdır.">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta name="license" content="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta name="dcterms.rightsHolder" content="Prof. Dr. Oğuz Ergin">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://bilgeveyonga.oguzergin.net/tdm-policy.json">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta name="ai-content-declaration" content="no-training, no-mining">
+<!-- BVY-TELIF-BITIS -->
+<meta name="citation_title" content="Durmayan Tezgâh"><meta name="citation_author" content="Ergin, Oğuz"><meta name="citation_publication_date" content="2026"><meta name="citation_language" content="tr"><meta name="citation_public_url" content="https://bilgeveyonga.oguzergin.net/okuyucu/kitap5.01-durmayan-tezgah.html"><meta name="citation_pdf_url" content="https://bilgeveyonga.oguzergin.net/kitap5.01-durmayan-tezgah/Durmayan%20Tezg%C3%A2h.pdf"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://bilgeveyonga.oguzergin.net/okuyucu/kitap5.01-durmayan-tezgah.html#kitap",
+  "name": "Durmayan Tezgâh",
+  "alternateName": "Bilge ve Yonga · Kitap 5.1",
+  "description": "Boru hattı: biri bitmeden öbürüne başlamak; tek iş hızlanmaz, biten iş çoğalır",
+  "url": "https://bilgeveyonga.oguzergin.net/okuyucu/kitap5.01-durmayan-tezgah.html",
+  "inLanguage": "tr",
+  "bookFormat": "https://schema.org/EBook",
+  "numberOfPages": 14,
+  "datePublished": "2026",
+  "author": {
+    "@type": "Person",
+    "@id": "https://oguzergin.net/#kisi",
+    "name": "Prof. Dr. Oğuz Ergin",
+    "url": "https://oguzergin.net"
+  },
+  "copyrightHolder": { "@id": "https://oguzergin.net/#kisi" },
+  "copyrightYear": 2026,
+  "copyrightNotice": "© 2026 Prof. Dr. Oğuz Ergin. Lisansın kapsamadığı tüm haklar saklıdır.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Bilge ve Yonga — Bilgisayar Mimarisi Çocuk Kitapları",
+    "url": "https://bilgeveyonga.oguzergin.net/"
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "usageInfo": "https://bilgeveyonga.oguzergin.net/telif-ve-lisans.html",
+  "isAccessibleForFree": true,
+  "creditText": "Ergin, O. (2026). Bilge ve Yonga: Bilgisayar Mimarisi Çocuk Kitapları Serisi. https://bilgeveyonga.oguzergin.net",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "@id": "https://bilgeveyonga.oguzergin.net/#seri",
+    "name": "Bilge ve Yonga",
+    "url": "https://bilgeveyonga.oguzergin.net/"
+  },
+  "audience": {
+    "@type": "PeopleAudience",
+    "suggestedMinAge": 7,
+    "suggestedMaxAge": 12
+  },
+  "learningResourceType": "Hikâye kitabı",
+  "educationalUse": "Ders dışı okuma, sınıf içi okuma",
+  "associatedMedia": [
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://bilgeveyonga.oguzergin.net/kitap5.01-durmayan-tezgah/Durmayan%20Tezg%C3%A2h.pdf",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "copyrightHolder": { "@id": "https://oguzergin.net/#kisi" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://bilgeveyonga.oguzergin.net/kitap5.01-durmayan-tezgah/Durmayan%20Tezg%C3%A2h.epub",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "copyrightHolder": { "@id": "https://oguzergin.net/#kisi" },
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="reader" style="--accent:#22ADA6">
+  <div class="progress"><i id="bar"></i></div>
+  <div class="bar">
+    <a class="back" href="../index.html">‹ Seri</a>
+    <div class="brand"><b>Bilge</b> ve <b>Yonga</b> <span class="kno">Kitap 5.1</span> <span>Durmayan Tezgâh</span></div>
+    <div class="count"><span id="cur">1</span> / <span id="tot">1</span></div>
+    <a class="dl" href="../kitap5.01-durmayan-tezgah/Durmayan%20Tezg%C3%A2h.epub" download title="E-kitap (EPUB) indir">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>E-kitap</a>
+    <button class="dl dinle" id="dinle" hidden title="Sayfayı sesli dinle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
+        <path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z"/>
+        <path d="M3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg><span id="dinleyazi">Dinle</span></button>
+    <a class="dl" href="../kitap5.01-durmayan-tezgah/Durmayan%20Tezg%C3%A2h.pdf" target="_blank" rel="noopener" title="Kitabı PDF olarak aç">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 4 5-4"/>
+        <path d="M4 20h16"/></svg>PDF</a>
+  </div>
+
+  <div class="stage">
+    <button class="arrow prev" id="prev" aria-label="Önceki sayfa">‹</button>
+    <div class="book" id="book"></div>
+    <button class="arrow next" id="next" aria-label="Sonraki sayfa">›</button>
+  </div>
+
+  <div class="strip" id="strip"></div>
+  <div class="booknav"><a class="bn prev" href="kitap4.11-bir-seferde-kac-bit.html" title="Kitap 4.11"><span>‹ Önceki kitap</span><b>Bir Seferde Kaç Bit?</b></a><a class="bn home" href="../index.html"><b>Tüm seri</b></a><span class="bn disabled"></span></div>
+  <div class="hint">Oklarla veya <kbd>←</kbd> <kbd>→</kbd> tuşlarıyla gezin · alttaki küçük resimlere dokun</div>
+  <div class="gorus">
+    <a href="mailto:bilgi@oguzergin.net?subject=Bilge%20ve%20Yonga%20%C2%B7%20Kitap%205.1%20%C2%B7%20Durmayan%20Tezg%C3%A2h%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9F%C3%BCm">✉ Bu kitap hakkında görüş bildir</a>
+    <p>Beğendiğiniz, karışık bulduğunuz ya da yanlış olduğunu düşündüğünüz her şeyi yazabilirsiniz.</p>
+  </div>
+</div>
+
+<script>
+const PAGES = [{"type": "cover", "eyebrow": "Bilge ve Yonga · Kitap 5.1", "title": "Durmayan Tezgâh", "sub": "Boru hattı: biri bitmeden öbürüne başlamak; tek iş hızlanmaz, biten iş çoğalır", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Kapak.jpg?v=5057a67e", "thumb": "thumbs/k51_K.jpg"}, {"type": "page", "no": 1, "title": "Kermes Günü", "text": "Bugün okulun bahçesinde kermes vardı. En kalabalık yer gözleme standıydı. Standın başında Bilge'nin annesi duruyordu.\n\nSıra o kadar uzundu ki ucu bahçe kapısına varıyordu.\n\n{B}\"Anne, biz de yardıma geldik!\" dedi Bilge.\n\n{D}\"İyi ki geldiniz.\" dedi annesi, alnını silerek. {D}\"Ne kadar çabuk yapsam da bu sıra bitmiyor.\"", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_1.jpg?v=96d6aeb0", "thumb": "thumbs/k51_1.jpg"}, {"type": "page", "no": 2, "title": "Üç İş, Bir Kişi", "text": "Bilge annesini izledi. Annesi önce hamuru oklavayla açıyordu. Sonra içini koyup katlıyordu. En sonunda da sacın üstünde pişiriyordu.\n\n{B}\"Üç iş var.\" dedi Bilge. {B}\"Aç, doldur, pişir.\"\n\n{Y}\"Hep aynı sırayla.\" dedi Yonga. {Y}\"Bir şeye daha dikkat et. Annen bir gözlemeyi sacdan almadan yenisine başlamıyor.\"", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_2.jpg?v=d6a63527", "thumb": "thumbs/k51_2.jpg"}, {"type": "page", "no": 3, "title": "Boş Duran Oklava", "text": "Annesi elini çabuk tutuyordu. Yine de sıra kısalmıyordu.\n\n{Y}\"Bilge, gözleme sacda pişerken oklava ne yapıyor?\" diye sordu Yonga.\n\nBilge baktı. {B}\"Hiçbir şey. Öylece duruyor.\"\n\n{Y}\"Peki annen hamur açarken sac ne yapıyor?\" dedi Yonga.\n\n{B}\"O da boş duruyor!\" dedi Bilge. {B}\"Üç iş var, ama her an yalnız biri yapılıyor. Öbür ikisi bekliyor.\"", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_3.jpg?v=5bc27f93", "thumb": "thumbs/k51_3.jpg"}, {"type": "page", "no": 4, "title": "Tanıdık Bir Dert", "text": "Bilge birden durdu. {B}\"Yonga, ben bunu bir yerden hatırlıyorum.\"\n\n{Y}\"Nereden?\" diye sordu Yonga.\n\n{B}\"İşlemciden!\" dedi Bilge. {B}\"Bir buyruk bütün adımlarını bitirmeden sıradaki buyruk başlamıyordu. Sana sormuştum, hemen başlayamaz mı diye.\"\n\n{Y}\"Ben de 'henüz değil' demiştim.\" dedi Yonga. Gözleri parladı. {Y}\"Bugün o 'henüz' bitiyor, Bilge. Yanıtı bu tezgâhta bulacağız.\"", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_4.jpg?v=0d474b1b", "thumb": "thumbs/k51_4.jpg"}, {"type": "page", "no": 5, "title": "Tek Oklava, Tek Sac", "text": "O sırada Bilge'nin dedesi geldi. {D}\"Ben de yardım edeyim.\" dedi.\n\n{B}\"Harika!\" dedi Bilge. {B}\"O zaman üçümüz de gözleme yapalım. Üç kat hızlanırız!\"\n\n{Y}\"Yapamazsınız.\" dedi Yonga. {Y}\"Tezgâhta tek oklava, tek iç kâsesi, tek sac var. Üçünüz aynı anda aynı işi yapamazsınız.\"\n\nBilge düşündü. {B}\"Ama üç ayrı iş var. Herkes ayrı bir işi yapsa?\"", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_5.jpg?v=904cebbc", "thumb": "thumbs/k51_5.jpg"}, {"type": "page", "no": 6, "title": "Herkese Bir İş", "text": "Öyle yaptılar. Dedesi oklavanın başına geçti, yalnızca hamur açacaktı. Bilge iç kâsesinin önüne oturdu, yalnızca içini koyup katlayacaktı. Annesi sacın başında kaldı, yalnızca pişirecekti.\n\n{D}\"Açtığımı sana veriyorum, Bilge.\" dedi dedesi.\n\n{B}\"Ben de katlayıp anneme veriyorum.\" dedi Bilge.\n\n{Y}\"Elden ele.\" dedi Yonga. {Y}\"Bakalım ne olacak.\"", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_6.jpg?v=ff38fe60", "thumb": "thumbs/k51_6.jpg"}, {"type": "page", "no": 7, "title": "İlk Gözleme", "text": "İlk gözleme sacdan kalktı. Bilge sıradaki çocuğa uzattı, sonra kaşlarını çattı.\n\n{B}\"Yonga, bu gözleme eskisinden çabuk çıkmadı ki. Açılması, dolması, pişmesi yine aynı kadar sürdü.\"\n\n{Y}\"Doğru.\" dedi Yonga. {Y}\"Tek bir gözleme hızlanmadı. Ama şimdi tezgâha bak. İlk gözleme pişerken öbürleri ne yaptı?\"", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_7.jpg?v=3721b178", "thumb": "thumbs/k51_7.jpg"}, {"type": "page", "no": 8, "title": "Üç Gözleme Yolda", "text": "Bilge tezgâha baktı ve gözleri büyüdü.\n\nSacda yeni bir gözleme pişiyordu. Kendi önünde, içi konmayı bekleyen bir yufka vardı. Dedesi de bir yenisini açmaya başlamıştı bile.\n\n{B}\"Üç gözleme aynı anda yolda!\" dedi Bilge. {B}\"Biri bitmeden öbürüne başlamışız.\"\n\n{Y}\"İşte bugünün sırrı bu.\" dedi Yonga.", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_8.jpg?v=ce1e41a2", "thumb": "thumbs/k51_8.jpg"}, {"type": "page", "no": 9, "title": "Bir Tane Daha, Bir Tane Daha", "text": "Artık annesi sacdan bir gözleme alır almaz Bilge yenisini uzatıyordu. Bilge'nin eli boşalır boşalmaz dedesi yeni yufkayı veriyordu.\n\nSacdan art arda gözleme kalkıyordu. Bir tane, bir tane daha, bir tane daha.\n\nSıra adım adım kısaldı.\n\n{D}\"Bu tezgâh hiç durmuyor!\" dedi annesi gülerek.", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_9.jpg?v=663e8148", "thumb": "thumbs/k51_9.jpg"}, {"type": "page", "no": 10, "title": "Adı Boru Hattı", "text": "{Y}\"Bu çalışma biçiminin bir adı var.\" dedi Yonga. {Y}\"**Boru hattı**.\"\n\n{B}\"Neden boru?\" diye sordu Bilge.\n\n{Y}\"Bir boruyu düşün.\" dedi Yonga. {Y}\"Su bir ucundan girerken öbür ucundan çıkar. Boru hep doludur, su hiç durmadan akar. Burada da gözlemeler tezgâhın bir ucundan girip öbür ucundan çıkıyor. İşin yapıldığı her yere de **aşama** denir. Bu tezgâhta üç aşama var.\"", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_10.jpg?v=9893658d", "thumb": "thumbs/k51_10.jpg"}, {"type": "page", "no": 11, "title": "Hızlanan Ne?", "text": "{B}\"Ama bir şey aklıma takıldı.\" dedi Bilge. {B}\"Tek bir gözleme hızlanmadı. O zaman sıra nasıl bu kadar çabuk eridi?\"\n\n{Y}\"Murat Amca'nın mutfağını hatırla.\" dedi Yonga. {Y}\"Bir işin baştan sona ne kadar sürdüğüne **gecikme** demiştik. Belli bir sürede biten iş sayısına da **işlem hacmi**.\"\n\n{B}\"Buldum!\" dedi Bilge. {B}\"Gecikme aynı kaldı. İşlem hacmi arttı!\"", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_11.jpg?v=6441b181", "thumb": "thumbs/k51_11.jpg"}, {"type": "page", "no": 12, "title": "Hop!", "text": "Dedesi işi oyuna çevirdi. Her seferinde {D}\"Hop!\" diyordu.\n\nHer hop sesinde üçü birden elindekini yanındakine veriyordu. Dedesi yufkayı Bilge'ye, Bilge gözlemeyi annesine, annesi pişeni tabağa.\n\n{Y}\"Bu ses sana neyi hatırlattı?\" diye sordu Yonga.\n\n{B}\"Saat vuruşunu!\" dedi Bilge. {B}\"Her tıkta herkes bir adım ilerliyor.\"", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_12.jpg?v=a42db485", "thumb": "thumbs/k51_12.jpg"}, {"type": "page", "no": 13, "title": "İşlemcideki Tezgâh", "text": "Yonga havaya bir hologram açtı. {Y}\"İşlemci de buyrukları böyle işler, Bilge. Getir, çöz, yürüt adımlarını hatırlıyorsun.\"\n\n{B}\"Hatırlıyorum.\" dedi Bilge.\n\n{Y}\"Bir buyruk yürütülürken sıradaki çözülür.\" dedi Yonga. {Y}\"Ondan sonraki de o sırada getirilir. Her saat vuruşunda hepsi bir aşama ilerler. Bugün kullandığın bütün işlemciler böyle çalışır.\"\n\n{B}\"Demek içinde durmayan bir tezgâh var!\" dedi Bilge.", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_13.jpg?v=0c46b1a3", "thumb": "thumbs/k51_13.jpg"}, {"type": "page", "no": 14, "title": "Sıra Bitti, Soru Bitmedi", "text": "Akşama doğru sıra bitti. Bilge, annesi ve dedesi birer gözleme alıp çimenlere oturdu.\n\n{B}\"Yonga, dedem yufkayı yetiştiremeseydi ne olurdu? Ya iç bitseydi?\" diye sordu Bilge.\n\n{Y}\"O zaman tezgâh aksardı.\" dedi Yonga. {Y}\"Boru hattının da kendine göre dertleri var. Hepsine sırayla bakacağız. Bir şey daha: işlemcideki tezgâhta üç değil, beş aşama var.\"\n\n{B}\"Beş mi? Hangileri?\" diye sordu Bilge.\n\n{Y}\"Onu da başka bir gün konuşalım.\" dedi Yonga.", "img": "../kitap5.01-durmayan-tezgah/resimler/GPT_Sayfa_14.jpg?v=599e5dbc", "thumb": "thumbs/k51_14.jpg"}, {"type": "summary", "title": "Bugün Ne Öğrendik?", "lines": ["🥞 Bir iş bitmeden sıradakine başlamaya **boru hattı** denir. İş parçalara bölünür, her parçada başka bir iş durur ve hepsi aynı anda ilerler.", "🧩 İşin yapıldığı her yere **aşama** denir. Gözleme tezgâhında üç aşama vardı: aç, doldur, pişir.", "🙅 Tek oklava ve tek sac varken herkes aynı işi yapamaz. Herkes ayrı bir aşamada çalışırsa hiçbir alet boş durmaz.", "⏱️ Boru hattı tek bir işi hızlandırmaz. İlk gözleme yine aynı sürede çıktı; **gecikme** değişmedi.", "🚀 Ama aynı sürede çok daha fazla iş biter; **işlem hacmi** artar.", "🥁 Her saat vuruşunda bütün işler bir aşama ilerler.", "🧠 İşlemci de buyrukları boru hattında işler: bir buyruk yürütülürken sıradaki çözülür, ondan sonraki getirilir."]}, {"type": "deneme", "title": "Deneme Zamanı", "sorular": ["Bilge'nin annesi tek başına çalışırken sıra neden kısalmıyordu?", "Üç kişi neden aynı anda üç ayrı gözleme yapamadı?", "Boru hattı tek bir gözlemenin yapılma süresini kısalttı mı?", "İşlemcide bir buyruk yürütülürken sıradaki buyruk ne yapıyor?"], "yanitlar": ["Bir gözleme bitmeden yenisine başlamıyordu; her an üç işten yalnız biri yapılıyordu.", "Tezgâhta tek oklava, tek iç kâsesi ve tek sac vardı.", "Hayır. Gecikme aynı kaldı; artan, aynı sürede biten gözleme sayısıydı.", "Çözülüyor. Ondan sonraki buyruk da o sırada getiriliyor."], "afis": "deneme-afisi-genel.jpg", "widget": ""}];
+let i = 0;
+const book = document.getElementById('book');
+const strip = document.getElementById('strip');
+const tot = PAGES.length;
+document.getElementById('tot').textContent = tot;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmt(s){var t=esc(s);
+  // Kod parcalari once saklanir: konusan kalibi tirnak arar ve HTML
+  // ozniteliklerindeki tirnaklara takilirsa repligi ortasindan keser.
+  var KOD=[];
+  function sakla(h){KOD.push(h);return '\u0001'+(KOD.length-1)+'\u0001';}
+  t=t.replace(/```\n?([\s\S]*?)```/g,function(m,c){
+    return sakla('<span class="code">'+c.replace(/\n+$/,'')+'</span>');});
+  t=t.replace(/`([^`\n]+)`/g,function(m,c){
+    return sakla('<code class="cmd">'+c+'</code>');});
+  // {B}"..." / {Y}"..." -> konusan kabugu (simge + renk). Isaretsiz alintilar
+  // (ekran icerigi, terim) oldugu gibi kalir; asla tahmin yurutulmez.
+  // Konusan degistiginde replik yeni satirda basliyor ve basina karakter
+  // simgesi geliyor: simge, Turkce konusma cizgisinin yapisal isini yapar.
+  // Ayni kisinin suren repligi ayni satirda kalir, rengini korur, simge
+  // yinelenmez. Boylece sira degisimi bosluktan, kimlik simgeden okunur.
+  var oncekiKonusan = '';
+  var BALON = '<svg class="who" viewBox="0 0 24 24" role="img" aria-label="Başka biri konuşuyor">'
+    + '<path fill="currentColor" d="M12 3C6.9 3 3 6.3 3 10.3c0 2.3 1.3 4.4 3.4 5.7L5.6 20l3.9-2.1'
+    + 'c.8.2 1.6.3 2.5.3 5.1 0 9-3.3 9-7.3S17.1 3 12 3z"/></svg>';
+  t=t.replace(/\{([BYD])\}("[^"]*")/g,function(m,k,q,konum){
+    var kim = k==='B' ? {s:'b', ad:'Bilge', im:'../bilge.png?v=10'}
+            : k==='Y' ? {s:'y', ad:'Yonga', im:'../yonga.png?v=10'}
+                      : {s:'d', ad:'', im:null};
+    var degisti = (k!==oncekiKonusan);
+    oncekiKonusan = k;
+    if(!degisti) return '<span class="say '+kim.s+'">'+q+'</span>';
+    var simge = kim.im
+      ? '<img class="who" src="'+kim.im+'" alt="'+kim.ad+' konuşuyor">'
+      : BALON;
+    var basta = (t.slice(0, konum).trim() === '');
+    return (basta ? '' : '<span class="ara"></span>')
+      + '<span class="say turn '+kim.s+'">' + simge + q + '</span>';
+  });
+  t=t.replace(/\*\*(.+?)\*\*/g,'<em class="term">$1</em>');
+  return t.replace(/\u0001(\d+)\u0001/g,function(m,i){return KOD[+i];});}
+
+function deneKur(kap){
+  if(!kap || kap.dataset.kuruldu) return;
+  kap.dataset.kuruldu = '1';
+  if(kap.dataset.dene === 'kapi'){ deneKapi(kap); return; }
+  if(kap.dataset.dene === 'harf'){ deneHarf(kap); return; }
+  if(kap.dataset.dene !== 'basamak') return;
+  const degerler = [8,4,2,1], durum = [0,0,0,0];
+  kap.innerHTML = '<p class="dene-yonerge">Kutucuklara dokun, sayının ne olduğunu gör.</p>'
+    + '<div class="dene-tahta">'
+    +   '<div class="dene-sol">'
+    +     '<p class="dene-etiket">İkilik taban</p>'
+    +     '<div class="dene-kutular"></div>'
+    +   '</div>'
+    +   '<div class="dene-sag">'
+    +     '<p class="dene-etiket">Onluk taban</p>'
+    +     '<p class="dene-sonuc">0</p>'
+    +   '</div>'
+    + '</div>';
+  const sira = kap.querySelector('.dene-kutular');
+  const sonuc = kap.querySelector('.dene-sonuc');
+  degerler.forEach((d,i)=>{
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dene-kutu';
+    b.setAttribute('aria-label', d + ' basamağı');
+    b.innerHTML = '<span class="bit">0</span><span class="agirlik">'+d+'</span>';
+    b.addEventListener('click', (e)=>{
+      durum[i] = durum[i] ? 0 : 1;
+      b.classList.toggle('acik', !!durum[i]);
+      b.querySelector('.bit').textContent = durum[i];
+      sonuc.textContent = durum.reduce((a,v,j)=>a+v*degerler[j], 0);
+      if(e.detail) b.blur();
+    });
+    sira.appendChild(b);
+  });
+}
+
+// Harf denemesi: cocuk bir harfe dokunur, harfin sekiz bitlik karsiligini
+// gorur. Sayfa 9'daki "A harfi 01000001'dir" cumlesinin elle denenebilir hali.
+// Harfler Ingiliz alfabesinden, kitap da oyle diyor.
+function deneHarf(kap){
+  // Harfler iki karakterin adindan: Bilge - YONGA. Biri kucuk biri buyuk
+  // yazildi ki kucuk g ile buyuk G'nin ayri sayilar oldugu gorulsun. Aradaki
+  // kisa cizginin de bir sayisi var, o da dugme.
+  const HARFLER = ['B','i','l','g','e','-','Y','O','N','G','A'];
+  kap.innerHTML = '<p class="dene-yonerge">Bilge ve Yonga\'nın harflerine dokun, bilgisayarın onları nasıl yazdığını gör.</p>'
+    + '<div class="dene-harfler"></div>'
+    + '<div class="dene-tahta">'
+    +   '<div class="dene-sol">'
+    +     '<p class="dene-etiket">Harf</p>'
+    +     '<p class="dene-sonuc dene-harf-buyuk">A</p>'
+    +   '</div>'
+    +   '<div class="dene-sag">'
+    +     '<p class="dene-etiket">Sekiz bit</p>'
+    +     '<div class="dene-bitler"></div>'
+    +   '</div>'
+    + '</div>'
+    + '<p class="dene-not">Küçük g ile büyük G aynı harf değil; bilgisayar ikisini ayrı sayılarla yazar.</p>';
+  const sira = kap.querySelector('.dene-harfler');
+  const buyuk = kap.querySelector('.dene-harf-buyuk');
+  const bitler = kap.querySelector('.dene-bitler');
+  const kutular = [];
+  for(let i=0;i<8;i++){
+    const s = document.createElement('span');
+    s.className = 'dene-bit';
+    s.textContent = '0';
+    bitler.appendChild(s);
+    kutular.push(s);
+  }
+  function goster(h){
+    buyuk.textContent = h;
+    const kod = h.charCodeAt(0);
+    for(let i=0;i<8;i++){
+      const b = (kod >> (7-i)) & 1;
+      kutular[i].textContent = b;
+      kutular[i].classList.toggle('acik', !!b);
+    }
+  }
+  HARFLER.forEach((h,i)=>{
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dene-harf';
+    b.textContent = h;
+    b.addEventListener('click', (e)=>{
+      sira.querySelectorAll('.dene-harf').forEach(x=>x.classList.remove('secili'));
+      b.classList.add('secili');
+      goster(h);
+      if(e.detail) b.blur();
+    });
+    sira.appendChild(b);
+    if(i === 0) b.classList.add('secili');
+  });
+  goster(HARFLER[0]);
+}
+
+// Kapi denemesi: cocuk kapiyi secer, girisleri acip kapatir, lambaya bakar.
+// Kitap sifir-bir dilini kullanmiyor (1.02a'dan once geliyor), burada da
+// "acik/kapali" deniyor.
+function deneKapi(kap){
+  const KAPILAR = [
+    {ad:'VE',    tek:false, hesap:(a,b)=>a&&b},
+    {ad:'VEYA',  tek:false, hesap:(a,b)=>a||b},
+    {ad:'DEĞİL', tek:true,  hesap:(a)=>!a}
+  ];
+  // Kapinin kendi simgesi ortada durur; A ile B solda, girislere bagli,
+  // ampul sagda cikisa bagli. Ust siradan kapi secilince asagidaki simge
+  // ve tel sayisi degisir. Simgeler SVG: her olcekte keskin kalir.
+  const GOVDE = {
+    'VE':    'M22,10 H58 A30,30 0 0 1 58,70 H22 Z',
+    'VEYA':  'M22,10 Q46,40 22,70 Q68,69 98,40 Q68,11 22,10 Z',
+    'DEĞİL': 'M26,10 L84,40 L26,70 Z'
+  };
+  // 1.02a'da isaretin sayi karsiligi da yazilir; 1.01c'de yazilmaz.
+  const sayi = kap.dataset.sayi === '1';
+  const yaz = v => v ? (sayi ? 'açık (1)' : 'açık') : (sayi ? 'kapalı (0)' : 'kapalı');
+  let secili = 0;
+  const giris = [0,0];
+  const gorulen = [new Set(), new Set(), new Set()];
+  kap.innerHTML = '<p class="dene-yonerge">Bir kapı seç, düğmelere dokun, lambaya bak.</p>'
+    + '<div class="dene-secim"></div>'
+    + '<div class="dene-kapi-duzen">'
+    +   '<div class="dene-girisler"></div>'
+    +   '<svg class="dene-sema" viewBox="0 0 132 80" aria-hidden="true">'
+    +     '<path class="tel" id="tel-a" d="M0,25 H22"></path>'
+    +     '<path class="tel" id="tel-b" d="M0,55 H22"></path>'
+    +     '<path class="tel" id="tel-c" d="M98,40 H132"></path>'
+    +     '<path class="govde" id="govde" d=""></path>'
+    +     '<circle class="govde" id="yuvarlacik" cx="91" cy="40" r="7"></circle>'
+    +   '</svg>'
+    +   '<div class="dene-sag">'
+    +     '<p class="dene-etiket">Çıkış</p>'
+    +     '<p class="dene-lamba" aria-hidden="true">💡</p>'
+    +     '<p class="dene-cikis"></p>'
+    +   '</div>'
+    + '</div>'
+    + '<p class="dene-ipucu" role="status"></p>';
+  const secim = kap.querySelector('.dene-secim');
+  const sira = kap.querySelector('.dene-girisler');
+  const lamba = kap.querySelector('.dene-lamba');
+  const cikis = kap.querySelector('.dene-cikis');
+  const ipucu = kap.querySelector('.dene-ipucu');
+  const telA = kap.querySelector('#tel-a'), telB = kap.querySelector('#tel-b');
+  const telC = kap.querySelector('#tel-c'), govde = kap.querySelector('#govde');
+  const yuvarlacik = kap.querySelector('#yuvarlacik');
+
+  const dugmeler = [];
+  ['A','B'].forEach((ad,i)=>{
+    const b = document.createElement('button');
+    b.type='button'; b.className='dene-kutu';
+    b.innerHTML = '<span class="bit">'+ad+'</span><span class="agirlik">'+yaz(0)+'</span>';
+    b.addEventListener('click', (e)=>{
+      giris[i] = giris[i] ? 0 : 1;
+      b.classList.toggle('acik', !!giris[i]);
+      b.querySelector('.agirlik').textContent = yaz(giris[i]);
+      b.setAttribute('aria-label', ad + ' girişi ' + (giris[i]?'açık':'kapalı'));
+      yenile();
+      if(e.detail) b.blur();
+    });
+    dugmeler.push(b); sira.appendChild(b);
+  });
+
+  KAPILAR.forEach((k,i)=>{
+    const b = document.createElement('button');
+    b.type='button'; b.textContent = k.ad + ' kapısı';
+    b.addEventListener('click', (e)=>{
+      secili = i;
+      secim.querySelectorAll('button').forEach((o,j)=>o.classList.toggle('secili', j===i));
+      yenile();
+      if(e.detail) b.blur();
+    });
+    if(i===0) b.classList.add('secili');
+    secim.appendChild(b);
+  });
+
+  function yenile(){
+    const k = KAPILAR[secili];
+    // hidden yetmiyor: .dene-kutu kendi display'ini kuruyor, dugme
+    // gizlenmiyordu.
+    dugmeler[1].style.display = k.tek ? 'none' : '';
+    const acik = k.tek ? k.hesap(giris[0]) : k.hesap(giris[0], giris[1]);
+    govde.setAttribute('d', GOVDE[k.ad]);
+    yuvarlacik.style.display = k.tek ? '' : 'none';
+    // Teller govdeye degmeli: VEYA'nin arka kenari icbukey oldugu icin
+    // girisler 31'e kadar gider, VE'de 22'de biter; cikis da her kapinin
+    // kendi sag ucundan baslar.
+    const uc = {'VE':[22,88], 'VEYA':[31,98], 'DEĞİL':[26,98]}[k.ad];
+    telA.setAttribute('d', k.tek ? 'M0,40 H'+uc[0] : 'M0,25 H'+uc[0]);
+    telB.setAttribute('d', 'M0,55 H'+uc[0]);
+    telB.style.display = k.tek ? 'none' : '';
+    telC.setAttribute('d', 'M'+uc[1]+',40 H132');
+    telA.classList.toggle('canli', !!giris[0]);
+    telB.classList.toggle('canli', !!giris[1]);
+    telC.classList.toggle('canli', !!acik);
+    lamba.classList.toggle('yanik', !!acik);
+    cikis.textContent = yaz(acik);
+    cikis.classList.toggle('yanik', !!acik);
+    gorulen[secili].add(k.tek ? String(giris[0]) : giris[0]+'-'+giris[1]);
+    const hepsi = k.tek ? 2 : 4;
+    ipucu.textContent = gorulen[secili].size >= hepsi
+      ? k.ad + ' kapısının bütün durumlarını denedin.' : '';
+  }
+  yenile();
+}
+
+PAGES.forEach((p, idx)=>{
+  const s = document.createElement('div');
+  s.className = 'slide' + (p.type==='cover'?' cover':(p.type==='summary'||p.type==='deneme')?' summary':'');
+  const lz = idx===0 ? '' : ' loading="lazy" decoding="async"';
+  if(p.type==='cover'){
+    s.innerHTML = '<div class="art"><img src="'+p.img+'" alt="Kapak"'+lz+'>'
+      +'<div class="cover-tag"><p class="eyebrow">'+esc(p.eyebrow)+'</p>'
+      +'<h1>'+esc(p.title)+'</h1><p class="csub">'+esc(p.sub)+'</p></div></div>';
+  } else if(p.type==='deneme'){
+    const sor = p.sorular.map(s=>'<li>'+s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>').join('');
+    const yan = p.yanitlar.map(s=>'<li>'+s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>').join('');
+    s.innerHTML = '<div class="card"><h2>✏️ '+esc(p.title)+'</h2>'
+      + '<img class="dene-afis" src="../sus/'+p.afis+'" alt="" aria-hidden="true"'+lz+'>'
+      + '<p class="dene-alt">Şimdi sıra sende.</p>'
+      + '<ol class="dlist">'+sor+'</ol>'
+      + (p.widget||'')
+      + '<details class="yanit"><summary>Yanıtlar (dokun)</summary><ol class="dlist">'+yan+'</ol></details>'
+      + '<p class="telif">© Oğuz Ergin · Bilge ve Yonga · CC BY-NC-ND 4.0</p></div>';
+  } else if(p.type==='summary'){
+    const lis = p.lines.map(l=>'<li>'+l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>').join('');
+    s.innerHTML = '<div class="card"><h2>🎓 '+esc(p.title)+'</h2><ul class="slist">'+lis+'</ul>'
+      + '<p class="telif">© Oğuz Ergin · Bilge ve Yonga · CC BY-NC-ND 4.0</p></div>';
+  } else {
+    s.innerHTML = '<div class="spread"><div class="art"><img src="'+p.img+'" alt="Sayfa '+p.no+'"'+lz+'></div>'
+      +'<div class="card">'+(p.title?'<h2>'+esc(p.title)+'</h2>':'')
+      +'<div class="metin">'+fmt(p.text)+'</div><span class="pageno">Sayfa '+p.no+'</span></div></div>';
+  }
+  book.appendChild(s);
+  if(p.type==='deneme'){ deneKur(s.querySelector('[data-dene]')); }
+
+  const t = document.createElement('button');
+  t.className = 'thumb' + ((p.type==='summary'||p.type==='deneme')?' sum':'');
+  if(p.type==='summary'){ t.innerHTML = '🎓'; }
+  else if(p.type==='deneme'){ t.innerHTML = '✏️'; }
+  else { t.innerHTML = '<img src="'+p.thumb+'" alt="" loading="lazy" decoding="async"><span class="n">'
+      +(p.type==='cover'?'K':p.no)+'</span>'; }
+  t.addEventListener('click', ()=>go(idx));
+  strip.appendChild(t);
+});
+
+/* Önden indirme: kitap açılınca kalan sayfa görselleri arka planda
+ * sırayla çekiliyor. Yavaş bağlantıdan okuyan okurlar "metin geldi,
+ * resim gelmedi" diye bildirdi. Hizmet çalışanı çekilen her görseli
+ * sakladığı için bir kez inince sayfa çevirmek anında oluyor ve
+ * bağlantı kesilse bile kitap sonuna kadar okunabiliyor. Görseller
+ * TEK TEK ve düşük öncelikle çekiliyor; hepsini birden istemek okunan
+ * sayfanın kendi isteklerinin önüne geçiyor. */
+function ondenIndir(){
+  const kuyruk = PAGES.map(p=>p.img).filter(Boolean).slice(1);
+  let n = 0;
+  (function sonraki(){
+    if(n >= kuyruk.length) return;
+    const im = new Image();
+    im.fetchPriority = 'low';
+    im.decoding = 'async';
+    im.onload = im.onerror = ()=>{ n++; setTimeout(sonraki, 120); };
+    im.src = kuyruk[n];
+  })();
+}
+if('requestIdleCallback' in window) requestIdleCallback(ondenIndir, {timeout:2500});
+else setTimeout(ondenIndir, 1500);
+
+const slides = [...book.children];
+const thumbs = [...strip.children];
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+function go(n){
+  i = Math.max(0, Math.min(tot-1, n));
+  slides.forEach((s,k)=>s.classList.toggle('on', k===i));
+  thumbs.forEach((t,k)=>t.classList.toggle('on', k===i));
+  document.getElementById('cur').textContent = i+1;
+  document.getElementById('bar').style.width = ((i+1)/tot*100)+'%';
+  prev.disabled = i===0; next.disabled = i===tot-1;
+  thumbs[i].scrollIntoView({inline:'center', block:'nearest'});
+  if(typeof sesGuncelle === 'function') sesGuncelle();
+}
+// Fare ile tiklandiktan sonra odak dugmede kalirsa bosluk tusu sayfa
+// cevirmek yerine dugmeyi calistirir. Klavyeyle gelen tiklama (detail 0)
+// odagi korur, fare tiklamasi birakir.
+function odakBirak(e){ if(e.detail) e.currentTarget.blur(); }
+prev.addEventListener('click', e=>{ odakBirak(e); go(i-1); });
+next.addEventListener('click', e=>{ odakBirak(e); go(i+1); });
+document.addEventListener('keydown', e=>{
+  // Bosluk ve PageDown ileri, Shift+Bosluk ve PageUp geri. Dugme ya da
+  // baglanti odaktayken bosluk onu calistirsin diye karisilmaz.
+  const od = document.activeElement;
+  const tus = od && (od.tagName==='BUTTON' || od.tagName==='A' || od.tagName==='INPUT' || od.tagName==='SELECT');
+  if(e.key==='ArrowRight' || e.key==='PageDown') go(i+1);
+  else if(e.key==='ArrowLeft' || e.key==='PageUp') go(i-1);
+  else if(e.key===' ' && !tus){ e.preventDefault(); e.shiftKey ? go(i-1) : go(i+1); }
+  else if(e.key==='Home') go(0);
+  else if(e.key==='End') go(tot-1);
+});
+/* Sesli kitap. Her sayfanın kendi okuması var; ses bitince sayfa
+ * kendiliğinden dönüyor, böylece çocuk dinlerken elini sürmüyor.
+ * Sayfa elle çevrilirse çalan ses o sayfanınkiyle değişiyor. */
+const dinleDugme = document.getElementById('dinle');
+const dinleYazi = document.getElementById('dinleyazi');
+const sesli = PAGES.some(p => p.ses);
+let calar = null, dinliyor = false;
+if(sesli && dinleDugme){
+  dinleDugme.hidden = false;
+  calar = new Audio();
+  calar.preload = 'none';
+  calar.addEventListener('ended', ()=>{
+    const sonraki = PAGES.findIndex((p,k)=> k>i && p.ses);
+    if(sonraki > -1){ go(sonraki); }
+    else { dinliyor = false; sesDurum(); }
+  });
+  dinleDugme.addEventListener('click', e=>{
+    odakBirak(e);
+    dinliyor = !dinliyor;
+    if(dinliyor && !PAGES[i].ses){
+      const ilk = PAGES.findIndex(p=>p.ses);
+      if(ilk > -1 && ilk !== i){ go(ilk); return; }
+    }
+    sesGuncelle();
+  });
+}
+function sesDurum(){
+  if(!dinleDugme) return;
+  dinleDugme.classList.toggle('calisiyor', dinliyor);
+  dinleYazi.textContent = dinliyor ? 'Duraklat' : 'Dinle';
+  dinleDugme.title = dinliyor ? 'Sesi duraklat' : 'Sayfayı sesli dinle';
+}
+function sesGuncelle(){
+  if(!calar) return;
+  const url = PAGES[i] && PAGES[i].ses;
+  if(!dinliyor){ calar.pause(); sesDurum(); return; }
+  if(!url){ calar.pause(); sesDurum(); return; }
+  if(calar.dataset.url !== url){
+    calar.src = url;
+    calar.dataset.url = url;
+  }
+  calar.play().catch(()=>{ dinliyor = false; sesDurum(); });
+  sesDurum();
+}
+/* Ana sayfanin liste gorunumundeki "Dinle" buraya #dinle ile gelir. Tarayici
+ * sayfa acilir acilmaz sesi baslatmaya izin vermezse dugme belirginlesir. */
+if(location.hash === '#dinle' && sesli && dinleDugme){
+  dinliyor = true;
+  const ilk = PAGES.findIndex(p=>p.ses);
+  if(!PAGES[i].ses && ilk > -1) go(ilk); else sesGuncelle();
+  setTimeout(()=>{ if(!dinliyor) dinleDugme.classList.add('vurgula'); }, 600);
+}
+
+let x0=null;
+book.addEventListener('touchstart', e=>x0=e.touches[0].clientX, {passive:true});
+book.addEventListener('touchend', e=>{
+  if(x0===null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if(Math.abs(dx)>45){ dx<0 ? go(i+1) : go(i-1); }
+  x0=null;
+});
+go(0);
+</script>
+</body>
+</html>
