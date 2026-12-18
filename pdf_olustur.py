@@ -59,7 +59,7 @@ IMG_JPEG_Q   = 80                 # JPEG sıkıştırma kalitesi
 KONUSAN_BANT = os.environ.get("BY_KONUSAN") == "1"
 # PDF'i her kurulumda konuşan gösterimiyle üretilen kitaplar (kitap numarası).
 # 5.1 bu gösterimle yayımlandı (18 Aralık 2026); öteki kitaplar için karar bekliyor.
-KONUSAN_KITAPLAR = {"5.1"}
+KONUSAN_KITAPLAR = {"5.1", "5.2"}
 _KONUSAN_BU_KITAP = False
 # Koyu bandın üstünde okunacak açık tonlar (sitedeki gül, mavi, morun açıkları)
 KONUSAN_RENK = {"B": (1.00, 0.74, 0.82), "Y": (0.62, 0.85, 1.00), "D": (0.86, 0.77, 1.00)}
@@ -702,7 +702,7 @@ SERI_BILGI = [
 # yalnizca kendi PDF'lerinde gorunurler. 12 Aralik 2026'da 3.01a yeniden
 # uretilince onay bekleyen 2.2a ve 2.2b'nin kapaklari "Tum Maceralar"
 # sayfasina sizdi. Kitap yayimlaninca numarasi buradan silinir.
-YAYIMLANMAMIS = {"2.2a", "2.2b"}
+YAYIMLANMAMIS = {"2.2a", "2.2b", "5.2"}
 
 
 def _gorunur(no: str, current_kitap_no: str) -> bool:
