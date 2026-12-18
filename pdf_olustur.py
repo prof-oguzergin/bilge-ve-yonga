@@ -53,6 +53,14 @@ LINE_SPACING = 22
 BACK_COLOR   = (0.1, 0.137, 0.494)   # #1a237e koyu mavi
 IMG_MAX_PX   = 1600               # resim en uzun kenarı (piksel)
 IMG_JPEG_Q   = 80                 # JPEG sıkıştırma kalitesi
+# Metin bandında konuşanı sitedeki okuyucu gibi göster: konuşan değişince söz
+# yeni satırda başlar, başına karakter simgesi gelir, söz konuşanın renginde
+# yazılır. Öntanımlı KAPALI; BY_KONUSAN=1 ortam değişkeniyle açılır.
+KONUSAN_BANT = os.environ.get("BY_KONUSAN") == "1"
+# Koyu bandın üstünde okunacak açık tonlar (sitedeki gül, mavi, morun açıkları)
+KONUSAN_RENK = {"B": (1.00, 0.74, 0.82), "Y": (0.62, 0.85, 1.00), "D": (0.86, 0.77, 1.00)}
+KONUSAN_ZEMIN = {"B": (0.97, 0.79, 0.75), "Y": (0.81, 0.90, 0.95)}
+KONUSAN_SIMGE = {"B": "bilge.png", "Y": "yonga.png"}
 SITE_URL     = "bilgeveyonga.oguzergin.net"  # tüm kitapların yayımlandığı adres
 
 # ─── Font kayıt ─────────────────────────────────────────────────────────────
@@ -105,15 +113,17 @@ def parse_md(md_path: Path):
         metin = metin_match.group(1).strip() if metin_match else ""
         # **vurgu** işaretlerini kaldır (PDF metin bandı düz metin; yıldız görünmesin)
         metin = re.sub(r"\*\*(.+?)\*\*", r"\1", metin)
-        # {B} ve {Y} konuşan işaretleri yalnızca tarayıcı okuyucusunda gösterilir
-        metin = re.sub(r"\{[BYD]\}", "", metin)
         # Madde imi: PDF markdown listesi cozmuyor, ham "-" gorunmesin
         metin = re.sub(r"(?m)^[-*+] ", "• ", metin)
         # kod işaretlerini de kaldır: üç ters kesme bloğu ve tek ters kesme
         metin = re.sub(r"```\n?([\s\S]*?)```", r"\1", metin)
         metin = re.sub(r"`([^`\n]+)`", r"\1", metin)
+        # {B}, {Y}, {D} konuşan işaretleri: etiketli hali ayrıca saklanır
+        # (KONUSAN_BANT açıkken metin bandı konuşanı renk ve simgeyle gösterir).
+        etiketli = metin
+        metin = re.sub(r"\{[BYD]\}", "", metin)
 
-        pages.append({"title": page_title, "text": metin})
+        pages.append({"title": page_title, "text": metin, "etiketli": etiketli})
 
     # "Deneme Zamanı" bölümünü ara (bölüm sonu soruları)
     deneme_match = re.search(r"## Deneme Zamanı\n(.*?)(?=^---|\Z)",
@@ -218,12 +228,149 @@ def draw_full_page_image(c: canvas.Canvas, img_path: Path):
                 preserveAspectRatio=False)
 
 # ─── Yardımcı: metin bandı ──────────────────────────────────────────────────
-def draw_text_band(c: canvas.Canvas, text: str):
+_SIMGE_ONBELLEK = {}
+def _konusan_simgesi(k):
+    """Bilge ve Yonga'nın küçük portresi (sitedeki bilge.png, yonga.png)."""
+    if k not in KONUSAN_SIMGE:
+        return None
+    if k not in _SIMGE_ONBELLEK:
+        yol = Path(__file__).resolve().parent / KONUSAN_SIMGE[k]
+        try:
+            im = PILImage.open(yol).convert("RGBA").resize((96, 96), PILImage.LANCZOS)
+            _SIMGE_ONBELLEK[k] = ImageReader(im)
+        except Exception:
+            _SIMGE_ONBELLEK[k] = None
+    return _SIMGE_ONBELLEK[k]
+
+
+def _konusan_satirlari(c, etiketli, boy, max_w):
+    """Etiketli metni satırlara böler. Her satır: (simge_k ya da None, [(yazı, k)])."""
+    simge_w = boy * 1.45
+    bosluk = c.stringWidth(" ", FONT_N, boy)
+    # Ögeler: ("s", kelime, k), ("yeni", k) = yeni satır + simge, ("kir",) = yeni satır.
+    # Konuşan değişince söz yeni satırda başlar. Sözü açan anlatım ("Bilge
+    # düşündü.") aynı paragraftaysa sözle birlikte yeni satıra iner, simge
+    # satırın başına gelir. Sözlü paragraftan sonra gelen anlatım paragrafı
+    # da yeni satırda başlar; art arda anlatım paragrafları akar.
+    ogeler = []
+    onceki, onceki_sozlu = "", False
+    def anlatim(parca_metin):
+        for w in re.sub(r"\{[BYD]\}", "", parca_metin).split():
+            ogeler.append(("s", w, None))
+    for par in re.split(r"\n\s*\n", etiketli.strip()):
+        sozler = list(re.finditer(r'\{([BYD])\}("[^"]*")', par))
+        if not sozler:
+            if onceki_sozlu:
+                ogeler.append(("kir",))
+            anlatim(par)
+            onceki_sozlu = False
+            continue
+        son = 0
+        for i, m in enumerate(sozler):
+            k = m.group(1)
+            if k != onceki:
+                if i == 0:
+                    ogeler.append(("yeni", k))
+                    anlatim(par[son:m.start()])
+                else:
+                    anlatim(par[son:m.start()])
+                    ogeler.append(("yeni", k))
+                onceki = k
+            else:
+                anlatim(par[son:m.start()])
+            for w in m.group(2).split():
+                ogeler.append(("s", w, k))
+            son = m.end()
+        anlatim(par[son:])
+        onceki_sozlu = True
+
+    satirlar, simge, parca, x = [], None, [], 0.0
+    def bitir():
+        nonlocal simge, parca, x
+        if parca or simge:
+            satirlar.append((simge, parca))
+        simge, parca, x = None, [], 0.0
+    for o in ogeler:
+        if o[0] == "kir":
+            if parca:
+                bitir()
+            continue
+        if o[0] == "yeni":
+            if parca:
+                bitir()
+            simge, x = o[1], simge_w
+            continue
+        _, w, k = o
+        ww = c.stringWidth(w, FONT_N, boy)
+        if parca and x + bosluk + ww > max_w:
+            bitir()
+        if parca:
+            x += bosluk
+        parca.append((w, k))
+        x += ww
+    bitir()
+    return satirlar
+
+
+def _konusan_bandi(c, etiketli, margin_x, usable_w, pad_y):
+    for boy in BANT_BOYLAR:
+        satir_ara = boy * 1.38
+        satirlar = _konusan_satirlari(c, etiketli, boy, usable_w)
+        band_h = len(satirlar) * satir_ara + 2 * pad_y
+        if band_h <= PAGE_H * BANT_BUTCE:
+            break
+    band_h = max(band_h, 50)
+    c.saveState()
+    c.setFillColorRGB(0, 0, 0, alpha=BAND_ALPHA)
+    c.rect(0, 0, PAGE_W, band_h, fill=1, stroke=0)
+    c.restoreState()
+
+    c.saveState()
+    c.setFont(FONT_N, boy)
+    bosluk = c.stringWidth(" ", FONT_N, boy)
+    y = pad_y + (len(satirlar) - 1) * satir_ara
+    for simge, parca in satirlar:
+        x = margin_x
+        if simge:
+            cap = boy * 1.15
+            cx, cy = x + cap / 2, y + boy * 0.33
+            im = _konusan_simgesi(simge)
+            if im is not None:
+                c.setFillColorRGB(*KONUSAN_ZEMIN[simge])
+                c.circle(cx, cy, cap / 2, fill=1, stroke=0)
+                c.drawImage(im, cx - cap / 2, cy - cap / 2, width=cap, height=cap, mask="auto")
+            else:
+                # Üçüncü kişiler: tarafsız konuşma balonu
+                c.setFillColorRGB(*KONUSAN_RENK[simge])
+                c.roundRect(cx - cap * 0.46, cy - cap * 0.22, cap * 0.92, cap * 0.66, cap * 0.2, fill=1, stroke=0)
+                yol = c.beginPath()
+                yol.moveTo(cx - cap * 0.22, cy - cap * 0.20)
+                yol.lineTo(cx - cap * 0.34, cy - cap * 0.48)
+                yol.lineTo(cx + cap * 0.02, cy - cap * 0.20)
+                yol.close()
+                c.drawPath(yol, fill=1, stroke=0)
+            x += boy * 1.45
+        ilk = True
+        for w, k in parca:
+            if not ilk:
+                x += bosluk
+            ilk = False
+            c.setFillColorRGB(*(KONUSAN_RENK[k] if k else (1, 1, 1)))
+            c.drawString(x, y, w)
+            x += c.stringWidth(w, FONT_N, boy)
+        y -= satir_ara
+    c.restoreState()
+
+
+def draw_text_band(c: canvas.Canvas, text: str, etiketli: str = None):
     """
     Sayfanın altına yarı saydam bant çizer, içine sarmalı metin yazar.
     Bant yüksekliği metne göre dinamik hesaplanır.
     """
     if not text:
+        return
+    if KONUSAN_BANT and etiketli and re.search(r"\{[BYD]\}", etiketli):
+        _konusan_bandi(c, etiketli, 30, PAGE_W - 2 * 30, 12)
         return
 
     margin_x = 30   # sol-sağ iç boşluk
@@ -952,7 +1099,7 @@ def build_pdf(kitap_dir: Path):
 
         if img_path:
             draw_full_page_image(c, img_path)
-            draw_text_band(c, page["text"])
+            draw_text_band(c, page["text"], page.get("etiketli"))
         else:
             draw_text_only_page(c, page["title"], page["text"])
 
