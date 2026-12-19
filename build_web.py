@@ -1603,6 +1603,43 @@ def _citation_meta(folder, no, title, medya):
                    for k, v in m)
 
 
+# Paylasim onizleme karti (Open Graph + X). Okuma sayfalarinda hic yoktu;
+# baglanti X, LinkedIn ve WhatsApp'ta resimsiz duz kart olarak cikiyordu.
+# Gorsel kitabin kendi kapak karesi (1600x900); kapaklar/ altindaki 480
+# piksellik kucuk kapak buyuk kart icin yetersiz.
+def _og_meta(folder, no, title, subtitle):
+    kok = 'https://bilgeveyonga.oguzergin.net'
+    kapak = REPO / folder / 'resimler' / 'GPT_Kapak.jpg'
+    if kapak.exists():
+        gorsel, en, boy = '{}/{}/resimler/GPT_Kapak.jpg'.format(kok, folder), '1600', '900'
+    else:
+        gorsel, en, boy = kok + '/og-image.png', '1200', '630'
+    baslik = 'Bilge ve Yonga: {}'.format(title)
+    aciklama = subtitle or 'Bilgisayar mimarisini 7-12 yaş çocuklara anlatan açık erişimli hikâye kitabı.'
+    q = {'"': '&quot;'}
+    p = [
+        ('og:type', 'book'),
+        ('og:site_name', 'Bilge ve Yonga'),
+        ('og:url', '{}/okuyucu/{}.html'.format(kok, folder)),
+        ('og:title', baslik),
+        ('og:description', aciklama),
+        ('og:image', gorsel),
+        ('og:image:width', en),
+        ('og:image:height', boy),
+        ('og:image:alt', '{} kitabının kapağı'.format(title)),
+        ('og:locale', 'tr_TR'),
+    ]
+    n = [
+        ('description', aciklama),
+        ('twitter:card', 'summary_large_image'),
+        ('twitter:title', baslik),
+        ('twitter:description', aciklama),
+        ('twitter:image', gorsel),
+    ]
+    return (''.join('<meta property="{}" content="{}">'.format(k, escape(v, q)) for k, v in p)
+            + ''.join('<meta name="{}" content="{}">'.format(k, escape(v, q)) for k, v in n))
+
+
 def _video_html(folder):
     vid = VIDEOLAR.get(folder)
     if not vid:
@@ -1647,6 +1684,7 @@ def build_reader(folder, no, title, subtitle, glow, prev=None, nxt=None):
           .replace('__SAYFA__', str(sum(1 for p in pages if p.get('type') == 'page'))))
     html = html.replace('</head>', BVY_TELIF_META
                         + _citation_meta(folder, no, title, medya)
+                        + _og_meta(folder, no, title, subtitle)
                         + ld + '\n</head>', 1)
 
     out = OKU / f'{folder}.html'
