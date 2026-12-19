@@ -725,7 +725,7 @@ READER_TPL = r'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bilge ve Yonga — __BRAND__</title>
+<title>Bilge ve Yonga · __BRAND__</title>
 <link rel="icon" href="../amblem.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../amblem-32.png?v=2">
 <link rel="apple-touch-icon" href="../amblem-180.png?v=2">

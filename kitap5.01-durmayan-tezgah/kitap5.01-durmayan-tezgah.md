@@ -2,7 +2,7 @@
 
 **Seri:** Bilgisayar Mimarisi Serisi — Alt Seri 5: Durmayan Tezgâh — Kitap 5.1
 **Yaş grubu:** 7–12 (okuma bilen)
-**Ana tema:** Boru hattı. Bir gözleme bitmeden sıradakine başlanır; iş aşamalara bölünür, her aşamada başka bir gözleme bulunur ve hepsi aynı anda ilerler. Tek bir gözlemenin süresi kısalmaz, ama aynı sürede çok daha fazlası biter.
+**Ana tema:** Boru hattı. Bir gözleme bitmeden sıradakine başlanır. İş aşamalara bölünür, her aşamada başka bir gözleme bulunur ve hepsi aynı anda ilerler. Tek bir gözlemenin süresi kısalmaz, ama aynı sürede çok daha fazlası biter.
 **Karakterler:** Bilge (8 yaşında, kıvırcık kahverengi saçlı, yuvarlak gözlüklü meraklı kız) ve Yonga (küçük, yuvarlak, mavi-gümüş renkli sevimli robot)
 
 **Yeni Karakterler:**

@@ -59,7 +59,7 @@ IMG_JPEG_Q   = 80                 # JPEG sıkıştırma kalitesi
 KONUSAN_BANT = os.environ.get("BY_KONUSAN") == "1"
 # PDF'i her kurulumda konuşan gösterimiyle üretilen kitaplar (kitap numarası).
 # 5.1 bu gösterimle yayımlandı (18 Aralık 2026); öteki kitaplar için karar bekliyor.
-KONUSAN_KITAPLAR = {"5.1", "5.2"}
+KONUSAN_KITAPLAR = {"5.1", "5.2", "5.3"}
 _KONUSAN_BU_KITAP = False
 # Koyu bandın üstünde okunacak açık tonlar (sitedeki gül, mavi, morun açıkları)
 KONUSAN_RENK = {"B": (1.00, 0.74, 0.82), "Y": (0.62, 0.85, 1.00), "D": (0.86, 0.77, 1.00)}
@@ -501,7 +501,7 @@ def draw_cover(c: canvas.Canvas, meta: dict, cover_img: Path | None, kitap_no: s
     # Seri adı + alt seri
     alt_seri, _ = find_alt_seri(kitap_no)
     if alt_seri:
-        seri_text = f"Bilge ve Yonga'nın Maceraları  —  {alt_seri['ad']}"
+        seri_text = f"Bilge ve Yonga'nın Maceraları  ·  {alt_seri['ad']}"
     else:
         seri_text = meta.get("Seri", "Bilgisayar Mimarisi Serisi")
     c.saveState()
@@ -702,7 +702,7 @@ SERI_BILGI = [
 # yalnizca kendi PDF'lerinde gorunurler. 12 Aralik 2026'da 3.01a yeniden
 # uretilince onay bekleyen 2.2a ve 2.2b'nin kapaklari "Tum Maceralar"
 # sayfasina sizdi. Kitap yayimlaninca numarasi buradan silinir.
-YAYIMLANMAMIS = {"2.2a", "2.2b", "5.2"}
+YAYIMLANMAMIS = {"2.2a", "2.2b", "5.2", "5.3"}
 
 
 def _gorunur(no: str, current_kitap_no: str) -> bool:
@@ -923,7 +923,7 @@ def draw_seri_page(c: canvas.Canvas, current_kitap_no: str):
             font_b = FONT_N
             marker = ""
         c.setFont(font_b, baslik_punto)
-        baslik = f"{marker}Kitap {no}: {title}"
+        baslik = f"{marker}Kitap {no} · {title}"
         while (c.stringWidth(baslik, font_b, baslik_punto) > yazi_w
                and len(baslik) > 12):
             baslik = baslik[:-2] + "…"
@@ -1088,7 +1088,7 @@ def build_pdf(kitap_dir: Path):
     c.setTitle(kitap_adi)
     c.setAuthor("Prof. Dr. Oğuz Ergin")
     c.setCreator("Prof. Dr. Oğuz Ergin")
-    c.setSubject(f"{kitap_adi} — Bilge ve Yonga: Bilgisayar Mimarisi "
+    c.setSubject(f"{kitap_adi}, Bilge ve Yonga: Bilgisayar Mimarisi "
                  f"Çocuk Kitapları Serisi")
     c.setKeywords("bilgisayar mimarisi, çocuk kitabı, Bilge ve Yonga, "
                   "açık erişim, CC BY-NC-ND 4.0, Oğuz Ergin, STEM, "
