@@ -18,9 +18,11 @@ O gün okulun bahçesinde kermes vardı. En kalabalık yer gözleme standıydı.
 
 Sıra o kadar uzundu ki ucu bahçe kapısına varıyordu.
 
+Bilge ile Yonga standın yanına geldiler.
+
 {B}"Anne, biz de yardıma geldik!" dedi Bilge.
 
-{D}"İyi ki geldiniz." dedi annesi, alnını silerek. {D}"Ne kadar çabuk yapsam da bu sıra bitmiyor."
+{D}"İyi ki geldiniz." dedi annesi, alnındaki teri silerek. {D}"Ne kadar çabuk yapsam da gözlemeleri yetiştiremiyorum."
 
 **Resim:** Güneşli bir okul bahçesi, renkli bayraklarla süslü kermes. Ortada tenteli bir gözleme standı, önünde bahçe kapısına doğru uzanan bir çocuk sırası. Standın arkasında Bilge'nin annesi, önlüklü, oklavayla hamur açıyor; sacın üstü boş. Bilge yalınayak çimenlerde, Yonga omzunun yanında süzülüyor; ikisi standa doğru geliyor. Canlı, sıcak renkler.
 
@@ -42,7 +44,7 @@ Bilge annesini izledi. Annesi önce hamuru oklavayla açıyordu. Sonra içini ko
 ## Sayfa 3 — Boş Duran Oklava
 
 **Metin:**
-Annesi elini çabuk tutuyordu. Yine de sıra kısalmıyordu.
+Annesi çok hızlı çalışıyordu. Yine de sıra kısalmıyordu.
 
 {Y}"Bilge, gözleme sacda pişerken oklava ne yapıyor?" diye sordu Yonga.
 
@@ -50,7 +52,7 @@ Bilge baktı. {B}"Hiçbir şey. Öylece duruyor."
 
 {Y}"Peki annen hamur açarken sac ne yapıyor?" dedi Yonga.
 
-{B}"O da boş duruyor!" dedi Bilge. {B}"Üç iş var, ama her an yalnız biri yapılıyor. Öbür ikisi bekliyor."
+{B}"O da boş duruyor!" dedi Bilge. {B}"Üç iş var, ama her an yalnız biri yapılıyor. İkisi bekliyor."
 
 **Resim:** Aynı tezgâh. Annesi bu kez hamur açıyor; sacın üstü boş, iç kâsesinin kaşığı kenarda duruyor. Bilge boş sacı gösteriyor, kaşları kalkmış. Yonga'nın havaya yansıttığı hologramda üç küçük daire var, yalnız biri yanıyor, öbür ikisi sönük. Arkada sırada bekleyen çocuklar.
 
@@ -63,9 +65,9 @@ Bilge birden durdu. {B}"Yonga, ben bunu bir yerden hatırlıyorum."
 
 {Y}"Nereden?" diye sordu Yonga.
 
-{B}"İşlemciden!" dedi Bilge. {B}"Bir buyruk bütün adımlarını bitirmeden sıradaki buyruk başlamıyordu. Sana 'Hemen başlayamaz mı?' diye sormuştum."
+{B}"İşlemciden!" dedi Bilge. {B}"Bir buyruk bütün adımlarını bitirmeden sıradaki buyruk başlamıyordu. O zaman sana 'Sıradaki hemen başlayamaz mı?' diye sormuştum."
 
-{Y}"Ben de 'henüz değil' demiştim." dedi Yonga. Gözleri parladı. {Y}"Bugün o 'henüz' bitiyor, Bilge. Yanıtı bu tezgâhta bulacağız."
+{Y}"Evet, sormuştun." dedi Yonga. Gözleri parladı. {Y}"Yanıtını bugün bu tezgâhta bulacağız."
 
 **Resim:** Bilge elini alnına götürmüş, bir şeyi hatırlamış gibi. Başının üstündeki düşünce balonunda kahvaltı masası: bir çorba kâsesi boşalmış, yanındaki ikinci kâse kapağının altında bekliyor. Yonga karşısında, sevinçle parlıyor. Arkada stant ve uzun sıra; anne hamur açıyor, sacın üstü boş.
 
@@ -95,7 +97,7 @@ Bilge düşündü. {B}"Ama üç ayrı iş var. Herkes ayrı bir işi yapsa?"
 
 {B}"Ben de katlayıp anneme veriyorum." dedi Bilge.
 
-{Y}"Elden ele." dedi Yonga. {Y}"Bakalım ne olacak."
+{Y}"Elden ele." dedi Yonga. {Y}"Bakalım ne olacak?"
 
 **Resim:** Tezgâhın arkasında soldan sağa üç kişi yan yana: dede oklavayla, Bilge iç kâsesiyle, annesi sacın başında. Dede açtığı ilk yufkayı Bilge'ye uzatıyor. Sacın üstü henüz boş. Tezgâhta iç kâsesinden başka kâse yok. Yonga üçünün ortasında, havada, merakla izliyor.
 
@@ -104,11 +106,11 @@ Bilge düşündü. {B}"Ama üç ayrı iş var. Herkes ayrı bir işi yapsa?"
 ## Sayfa 7 — İlk Gözleme
 
 **Metin:**
-İlk gözleme sacdan kalktı. Bilge sıradaki çocuğa uzattı, sonra kaşlarını çattı.
+İlk gözleme sacdan kalktı. Bilge gözlemeyi sıradaki çocuğa uzattı, sonra kaşlarını çattı.
 
-{B}"Yonga, bu gözleme eskisinden çabuk çıkmadı ki. Açılması, doldurulması, pişmesi yine o kadar sürdü."
+{B}"Yonga, bu gözleme eskisinden çabuk çıkmadı ki. Açılması, doldurulması, pişmesi yine o kadar sürdü." dedi Bilge.
 
-{Y}"Doğru." dedi Yonga. {Y}"Tek bir gözleme hızlanmadı. Ama şimdi tezgâha bak. İlk gözleme pişerken dedenle sen ne yapıyordunuz?"
+{Y}"Doğru." dedi Yonga. {Y}"Bir gözlemenin hazır olma süresi kısalmadı. Ama şimdi tezgâha bak. İlk gözleme pişerken dedenle sen ne yapıyordunuz?"
 
 **Resim:** Annesi ilk gözlemeyi sacdan tabağa alıyor. Bilge tabağı sıranın başındaki çocuğa uzatırken omzunun üstünden Yonga'ya bakıyor, kaşları çatık. Tezgâhta iş sürüyor: dede yeni bir hamur açıyor, ortada içi konmuş bir yufka duruyor, sacda yeni bir gözleme pişiyor. Yonga küçük eliyle tezgâhı gösteriyor.
 
@@ -151,7 +153,7 @@ Sıra adım adım kısaldı.
 
 {B}"Neden boru?" diye sordu Bilge.
 
-{Y}"Bir boruyu düşün." dedi Yonga. {Y}"Su bir ucundan girerken öbür ucundan çıkar. Boru dolunca su hiç durmadan akar. Burada da gözlemeler tezgâhın bir ucundan girip öbür ucundan çıkıyor. İşin yapıldığı her yere de **aşama** denir. Bu tezgâhta üç aşama var."
+{Y}"Bir boruyu düşün." dedi Yonga. {Y}"Su bir ucundan girerken öbür ucundan çıkar. Boru dolunca su hiç durmadan akar. Burada da gözlemeler tezgâhın bir ucundan girip öbür ucundan çıkıyor. İşin her adımına da **aşama** denir. Bu tezgâhta üç aşama var."
 
 **Resim:** Yonga'nın havaya yansıttığı hologramda saydam bir boru: bir ucundan su giriyor, öbür ucundan çıkıyor, içi baştan sona dolu. Hologramın altında gerçek tezgâh aynı yönde uzanıyor, üç yerde üç ayrı iş: solda çiğ hamur, ortada içi konmuş açık yufka, sacda pişen gözleme. Bilge bir boruya, bir tezgâha bakıyor.
 
@@ -160,7 +162,7 @@ Sıra adım adım kısaldı.
 ## Sayfa 11 — Hızlanan Ne?
 
 **Metin:**
-{B}"Ama bir şey aklıma takıldı." dedi Bilge. {B}"Tek bir gözleme hızlanmadı. O zaman sıra nasıl bu kadar çabuk eridi?"
+{B}"Ama bir şey aklıma takıldı." dedi Bilge. {B}"Bir gözlemenin hazır olma süresi kısalmadı. O zaman sıra nasıl bu kadar çabuk kısaldı?"
 
 {Y}"Murat Amca'nın mutfağını hatırla." dedi Yonga. {Y}"Bir işin baştan sona ne kadar sürdüğüne **gecikme** demiştik. Belli bir sürede biten iş sayısına da **işlem hacmi**."
 
@@ -194,7 +196,7 @@ Yonga havaya bir hologram açtı. {Y}"İşlemci de buyrukları böyle işler, Bi
 
 {Y}"Bir buyruk yürütülürken sıradaki çözülür." dedi Yonga. {Y}"Ondan sonraki de o sırada getirilir. Her saat vuruşunda hepsi bir aşama ilerler. Günümüzdeki işlemcilerin neredeyse hepsi böyle çalışır."
 
-{B}"Demek içinde durmayan bir tezgâh var!" dedi Bilge.
+{B}"Demek işlemcinin içinde de durmayan bir tezgâh var!" dedi Bilge.
 
 **Resim:** Yonga'nın hologramında yan yana üç kutu; üstlerinde sırasıyla zarf, büyüteç ve dişli simgesi. Her kutunun içinde farklı renkte parlayan birer küçük buyruk topu: tam üç top, üç ayrı kutuda. Hologramın altında gerçek tezgâh aynı düzende, üç yerde üç ayrı iş: solda çiğ hamur, ortada içi konmuş açık yufka, sacda pişen gözleme. Bilge ikisini karşılaştırıyor.
 
@@ -220,9 +222,9 @@ Akşama doğru sıra bitti. Bilge, annesi ve dedesi birer gözleme alıp çimenl
 ## Bugün Ne Öğrendik?
 
 🥞 Bir gözleme bitmeden sıradakine başlamaya **boru hattı** denir. Yapılacak iş adımlara bölünür; her adımda başka bir gözleme bulunur ve hepsi aynı anda ilerler.
-🧩 İşin yapıldığı her yere **aşama** denir. Gözleme tezgâhında üç aşama vardı: aç, doldur, pişir.
+🧩 İşin her adımına **aşama** denir. Gözleme tezgâhında üç aşama vardı: aç, doldur, pişir.
 🙅 Tek oklava ve tek sac varken herkes kendi gözlemesini baştan sona yapamaz. Herkes ayrı bir aşamada çalışırsa hiçbir alet boş durmaz.
-⏱️ Boru hattı tek bir gözlemeyi hızlandırmaz. İlk gözleme yine aynı sürede çıktı; **gecikme** kısalmadı.
+⏱️ Boru hattı bir gözlemenin hazır olma süresini kısaltmaz. İlk gözleme yine aynı sürede çıktı; **gecikme** kısalmadı.
 🚀 Ama aynı sürede çok daha fazla gözleme çıkar; **işlem hacmi** artar.
 🥁 Her saat vuruşunda her gözleme, işlemcide de her buyruk, bir aşama ilerler.
 🧠 İşlemci de buyrukları boru hattında işler: bir buyruk yürütülürken sıradaki çözülür, ondan sonraki getirilir.
@@ -246,6 +248,6 @@ Akşama doğru sıra bitti. Bilge, annesi ve dedesi birer gözleme alıp çimenl
 **Yanıtlar**
 
 1. Bir gözleme bitmeden yenisine başlamıyordu; her an üç işten yalnız biri yapılıyordu.
-2. Tezgâhta tek oklava, tek iç kâsesi ve tek sac vardı.
+2. Çünkü tezgâhta tek oklava, tek iç kâsesi ve tek sac vardı. Herkes kendi gözlemesini yapsaydı her birinden üçer tane gerekirdi.
 3. Hayır. Gecikme kısalmadı; artan, aynı sürede biten gözleme sayısıydı.
-4. Çözülüyor. Ondan sonraki buyruk da o sırada getiriliyor.
+4. Sıradaki buyruk çözülüyor. Ondan sonraki buyruk da o sırada getiriliyor.

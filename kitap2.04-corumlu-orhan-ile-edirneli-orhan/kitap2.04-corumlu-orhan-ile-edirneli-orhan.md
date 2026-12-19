@@ -14,7 +14,7 @@
 ## Sayfa 1 — Yarış Günü
 
 **Metin:**
-Bugün okulda spor şenliği vardı. Herkes en çok bir yarışı bekliyordu. İki arkadaş 400 metre koşacaktı. İkisinin de adı Orhan'dı! Biri Çorumlu Orhan, öteki Edirneli Orhan. Bilge ile Yonga da en ön sırada yerlerini aldı.
+O gün okulda spor şenliği vardı. Herkes en çok bir yarışı bekliyordu. İki arkadaş 400 metre koşacaktı. İkisinin de adı Orhan'dı! Biri Çorumlu Orhan, öteki Edirneli Orhan. Bilge ile Yonga da en ön sırada yerlerini aldı.
 
 **Resim:**
 Güneşli bir okul spor sahası; renkli bayraklar, çizgili koşu pisti ve kalabalık bir tribün. Başlangıç çizgisinde iki çocuk: uzun boylu Çorumlu Orhan ile kısa, tıknaz Edirneli Orhan. Bilge ve Yonga tribünün ön sırasında heyecanla bakıyor. Canlı yeşil, mavi ve turuncu tonlar; şenlikli bir yarış havası.
