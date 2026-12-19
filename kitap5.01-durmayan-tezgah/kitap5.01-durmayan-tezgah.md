@@ -209,7 +209,7 @@ Akşama doğru sıra bitti. Bilge, annesi ve dedesi birer gözleme alıp çimenl
 
 {B}"Yonga, dedem yufkayı yetiştiremeseydi ne olurdu? Ya iç bitseydi?" diye sordu Bilge.
 
-{Y}"O zaman tezgâh aksardı." dedi Yonga. {Y}"Boru hattının da kendine göre dertleri var. Hepsine sırayla bakacağız. Bir şey daha: bakacağımız işlemcinin tezgâhında üç değil, beş aşama var."
+{Y}"O zaman tezgâh aksardı." dedi Yonga. {Y}"Boru hattının da kendine göre dertleri var. Hepsine sırayla bakacağız. Bir şey daha var. Aşama sayısı işlemciden işlemciye değişir. Bizim bakacağımız işlemcinin tezgâhında beş aşama var."
 
 {B}"Beş mi? Hangileri?" diye sordu Bilge.
 
@@ -221,13 +221,13 @@ Akşama doğru sıra bitti. Bilge, annesi ve dedesi birer gözleme alıp çimenl
 
 ## Bugün Ne Öğrendik?
 
-🥞 Bir gözleme bitmeden sıradakine başlamaya **boru hattı** denir. Yapılacak iş adımlara bölünür; her adımda başka bir gözleme bulunur ve hepsi aynı anda ilerler.
-🧩 İşin her adımına **aşama** denir. Gözleme tezgâhında üç aşama vardı: aç, doldur, pişir.
+🥞 Bir gözleme bitmeden sıradakine başlamaya **boru hattı** denir. Yapılacak iş adımlara bölünür. Her adımda başka bir gözleme bulunur ve hepsi aynı anda ilerler.
+🧩 İşin her adımına **aşama** denir. Gözleme tezgâhında üç aşama vardı. Bunlar açmak, doldurmak ve pişirmekti.
 🙅 Tek oklava ve tek sac varken herkes kendi gözlemesini baştan sona yapamaz. Herkes ayrı bir aşamada çalışırsa hiçbir alet boş durmaz.
-⏱️ Boru hattı bir gözlemenin hazır olma süresini kısaltmaz. İlk gözleme yine aynı sürede çıktı; **gecikme** kısalmadı.
-🚀 Ama aynı sürede çok daha fazla gözleme çıkar; **işlem hacmi** artar.
+⏱️ Boru hattı bir gözlemenin hazır olma süresini kısaltmaz. İlk gözleme yine aynı sürede çıktı. **Gecikme** kısalmadı.
+🚀 Ama aynı sürede çok daha fazla gözleme çıkar. **İşlem hacmi** artar.
 🥁 Her saat vuruşunda her gözleme, işlemcide de her buyruk, bir aşama ilerler.
-🧠 İşlemci de buyrukları boru hattında işler: bir buyruk yürütülürken sıradaki çözülür, ondan sonraki getirilir.
+🧠 İşlemci de buyrukları boru hattında işler. Bir buyruk yürütülürken sıradaki çözülür, ondan sonraki getirilir.
 
 ---
 
@@ -247,7 +247,7 @@ Akşama doğru sıra bitti. Bilge, annesi ve dedesi birer gözleme alıp çimenl
 
 **Yanıtlar**
 
-1. Bir gözleme bitmeden yenisine başlamıyordu; her an üç işten yalnız biri yapılıyordu.
+1. Annesi bir gözleme bitmeden yenisine başlamıyordu. Her an üç işten yalnız biri yapılıyordu.
 2. Çünkü tezgâhta tek oklava, tek iç kâsesi ve tek sac vardı. Herkes kendi gözlemesini yapsaydı her birinden üçer tane gerekirdi.
-3. Hayır. Gecikme kısalmadı; artan, aynı sürede biten gözleme sayısıydı.
+3. Hayır. Gecikme kısalmadı. Artan, aynı sürede biten gözleme sayısıydı.
 4. Sıradaki buyruk çözülüyor. Ondan sonraki buyruk da o sırada getiriliyor.

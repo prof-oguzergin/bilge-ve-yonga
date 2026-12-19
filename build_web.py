@@ -227,7 +227,7 @@ BOOKS = [
      'Sözcük boyu ve adres yolu: bir seferde ne kadarı taşınır, kaç göze ulaşılır',
      '#241046'),
     ('kitap5.01-durmayan-tezgah', '5.1', 'Durmayan Tezgâh',
-     'Boru hattı: biri bitmeden öbürüne başlamak; tek iş hızlanmaz, biten iş çoğalır',
+     'Boru hattında bir iş bitmeden sıradakine başlanır. Tek iş hızlanmaz, biten iş çoğalır.',
      '#22ADA6'),
 ]
 
