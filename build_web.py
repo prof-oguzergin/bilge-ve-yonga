@@ -153,8 +153,8 @@ BOOKS = [
      '#0E2A54'),
     ('kitap2.01-uzaydaki-bilgisayar', '2.1', 'Uzaydaki Bilgisayar',
      'Güvenilirlik, kozmik ışınlar ve Mars’taki Curiosity', '#E08A2E'),
-    ('kitap2.02-davulcu-ve-kurekciler', '2.2', 'Davulcu ve Kürekçiler',
-     'Saat vuruş sıklığı, buyruk sayısı ve BBÇ: başarım denklemi', '#D97326'),
+    ('kitap2.02-dort-bardak-su', '2.2', 'Dört Bardak Su',
+     'Bir iş ne kadar sürer? Buyruk sayısı, BBÇ ve çevrim süresi', '#D97326'),
     ('kitap2.03-dunyanin-en-hizli-mutfagi', '2.3', 'Dünyanın En Hızlı Mutfağı',
      'Gecikme, işlem hacmi ve koşutluk: aşçılar gibi çekirdekler', '#C85F1F'),
     ('kitap2.04-corumlu-orhan-ile-edirneli-orhan', '2.4', "İki Orhan'ın Yarışı",
@@ -232,6 +232,21 @@ BOOKS = [
 ]
 
 
+# Seriden cikarilan kitaplar. Okuma sayfasi, PDF'i, e-kitabi ve sesi eski
+# adreslerinde durur; kitap sayisina, dizi sirasina ve cilde girmez. Ana
+# sayfada kitaplarin altindaki Arsiv bolumunde gorunur.
+# (klasor, eski numara, baslik, alt baslik, renk, yerine gelen klasor, yerine gelen baslik)
+# 20 Aralik 2026: Davulcu ve Kurekciler'in yerini Dort Bardak Su aldi.
+# Iki klasor de kitap2.02- ile basliyor; kart kapagi ve kucuk resim anahtari
+# klasor on ekinden turedigi icin arsiv kitabi 'arsiv-' on ekli adlari kullanir.
+ARSIV = [
+    ('kitap2.02-davulcu-ve-kurekciler', '2.2', 'Davulcu ve Kürekçiler',
+     'Saat vuruş sıklığı, buyruk sayısı ve BBÇ', '#8A8F98',
+     'kitap2.02-dort-bardak-su', 'Dört Bardak Su'),
+]
+ARSIV_KLASORLER = {a[0] for a in ARSIV}
+
+
 def make_thumb(src_png, out_jpg, w=240, q=72):
     im = Image.open(src_png).convert('RGB')
     h = round(im.height * w / im.width)
@@ -285,18 +300,21 @@ def _damga(yol):
     return '?v=' + h
 
 
-def parse_book(folder, no, title, subtitle):
+def parse_book(folder, no, title, subtitle, arsiv=False):
     d = REPO / folder
     md = (d / (folder + '.md')).read_text(encoding='utf-8')
     res = d / 'resimler'
     key = 'k' + no.replace('.', '')  # 1.7 -> k17
+    if arsiv:
+        key = 'arsiv-' + key        # ayni numarayi alan yeni kitapla cakismasin
     pages = []
 
     # kapak
     make_thumb(res / 'GPT_Kapak.jpg', THUMBS / f'{key}_K.jpg')
     pages.append({
         'type': 'cover',
-        'eyebrow': f'Bilge ve Yonga · Kitap {no}',
+        'eyebrow': ('Bilge ve Yonga · Arşiv' if arsiv
+                    else f'Bilge ve Yonga · Kitap {no}'),
         'title': title,
         'sub': subtitle,
         'img': f'../{folder}/resimler/GPT_Kapak.jpg' + _damga(res / 'GPT_Kapak.jpg'),
@@ -1053,6 +1071,10 @@ body{margin:0}
 .thumb .n{position:absolute; left:5px; top:4px; font-size:.62rem; font-weight:800;
   color:#fff; background:#0009; border-radius:5px; padding:1px 5px; font-variant-numeric:tabular-nums}
 
+.arsiv-not{margin:0; padding:9px clamp(16px,2vw,40px); text-align:center;
+  font-size:clamp(.88rem,.95vw,1.05rem); color:var(--chrome);
+  background:rgba(255,255,255,.07); border-bottom:1px solid var(--edge)}
+.arsiv-not a{color:var(--glow); font-weight:700}
 .hint{text-align:center; color:var(--chrome-soft); font-size:clamp(.8rem,.85vw,1.02rem);
   padding:0 0 clamp(16px,1.4vw,24px)}
 .hint kbd{font-family:var(--ff-disp); border:1px solid var(--edge); border-bottom-width:2px;
@@ -1653,21 +1675,33 @@ def _video_html(folder):
             '  </div>\n') % (vid, OYNATMA_LISTESI)
 
 
-def build_reader(folder, no, title, subtitle, glow, prev=None, nxt=None):
+def build_reader(folder, no, title, subtitle, glow, prev=None, nxt=None,
+                 yerine=None):
+    """yerine: arsivdeki kitapta (klasor, baslik); kitabin yerini alan kitap."""
     d = REPO / folder
     pdf = find_pdf(d)
-    pages = parse_book(folder, no, title, subtitle)
+    pages = parse_book(folder, no, title, subtitle, arsiv=bool(yerine))
     data = json.dumps(pages, ensure_ascii=False)
     pdf_href = f'../{folder}/{quote(pdf)}' if pdf else '#'
     epub_href = f'../{folder}/{quote(Path(pdf).stem + ".epub")}' if pdf else '#'
-    html = (READER_TPL
+    tpl = READER_TPL
+    if yerine:
+        yf, yt = yerine
+        tpl = (tpl
+               .replace('Kitap __NO__</span>', 'Arşiv</span>', 1)
+               .replace('  <div class="stage">',
+                        '  <p class="arsiv-not">Bu kitap arşivde. Yerini '
+                        f'<a href="{yf}.html">{escape(yt)}</a> aldı.</p>\n'
+                        '  <div class="stage">', 1))
+    html = (tpl
             .replace('__BRAND__', title)
             .replace('__NO__', no)
             .replace('__ACCENT__', glow)
             .replace('__BACK__', '../index.html')
             .replace('__PDF__', pdf_href)
             .replace('__EPUB__', epub_href)
-            .replace('__GORUS__', _gorus_href('Kitap %s · %s' % (no, title)))
+            .replace('__GORUS__', _gorus_href(
+                ('Arşiv · %s' % title) if yerine else 'Kitap %s · %s' % (no, title)))
             .replace('__BOOKNAV__', _booknav_html(prev, nxt))
             .replace('__VIDEOBAG__', _video_html(folder))
             .replace('__DATA__', data))
@@ -1736,13 +1770,15 @@ def _kisa_tarih(tarih):
     return tarih
 
 
-def _card_html(folder, no, title, sub, glow):
+def _card_html(folder, no, title, sub, glow, arsiv=False):
     d = REPO / folder
     pdf = find_pdf(d)
     pdf_href = f'{folder}/{quote(pdf)}' if pdf else '#'
     epub_href = f'{folder}/{quote(Path(pdf).stem + ".epub")}' if pdf else '#'
     read_href = f'okuyucu/{folder}.html'
     kapak = folder.split('-')[0]  # kitap1.07
+    if arsiv:
+        kapak = 'arsiv-' + kapak   # kapaklar/arsiv-kitap2.02.jpg
     return (
         '      <article class="book" style="--bg:' + glow + '">\n'
         '        <div class="book-cover">\n'
@@ -1755,7 +1791,8 @@ def _card_html(folder, no, title, sub, glow):
         '        <div class="book-meta">\n'
         '          <div class="book-bas">\n'
         '          <div class="book-ust">\n'
-        f'            <span class="book-no">Kitap {no}</span>\n'
+        + ('            <span class="book-no">Arşiv</span>\n' if arsiv else
+           f'            <span class="book-no">Kitap {no}</span>\n')
         + (f'            <span class="book-surum" title="{_surum(folder)} tarihinde güncellendi">'
            f'Sürüm {_surum_no(folder)}</span>\n'
            if _surum_no(folder) else '')
@@ -1828,7 +1865,7 @@ def uyar_bayat_klasor():
     oldugu icin denetimler eski PDF/EPUB'i okudu). Siteye giremiyor, ama
     sessiz kalmasi da dogru degil.
     """
-    kayitli = {k[0] for k in BOOKS}
+    kayitli = {k[0] for k in BOOKS} | ARSIV_KLASORLER
     for d in sorted(REPO.glob('kitap*')):
         if d.is_dir() and d.name not in kayitli:
             print(f'  [UYARI] BOOKS listesinde olmayan klasor: {d.name}')
@@ -1868,7 +1905,8 @@ def temizle_bayat_okuyucular():
     olu bir adres olarak duruyordu. Iki kez yasandi, artik kurulumda
     kendiliginden temizleniyor.
     """
-    gecerli = {folder + '.html' for folder, *_ in BOOKS}
+    gecerli = ({folder + '.html' for folder, *_ in BOOKS}
+               | {a + '.html' for a in ARSIV_KLASORLER})
     silinen = []
     for f in OKU.glob('kitap*.html'):
         if f.name not in gecerli:
@@ -2026,6 +2064,21 @@ def build_index():
             f'    <p>{s_desc}</p>\n'
             '  </div>\n'
             '  <div class="books-grid">\n' + cards + '\n  </div>')
+    if ARSIV:
+        yerler = ' '.join(
+            '%s kitabının yerini <a href="okuyucu/%s.html">%s</a> aldı.'
+            % (escape(t), yf, escape(yt))
+            for (_f, _no, t, _s, _g, yf, yt) in ARSIV)
+        kartlar_arsiv = '\n'.join(
+            _card_html(f, no, t, s, g, arsiv=True)
+            for (f, no, t, s, g, _yf, _yt) in ARSIV)
+        blocks.append(
+            '  <div class="series-head" id="arsiv" style="--accent:#8A8F98">\n'
+            '    <span class="series-no">Arşiv</span>\n'
+            '    <h3>Seriden çıkarılan kitaplar</h3>\n'
+            f'    <p>Bu kitaplar artık dizinin parçası değil ama okunabilir durumda. {yerler}</p>\n'
+            '  </div>\n'
+            '  <div class="books-grid">\n' + kartlar_arsiv + '\n  </div>')
     tpl = tpl.replace('__SERIES__', '\n\n'.join(blocks))
     kartlar, havuz = build_deste()
     tpl = tpl.replace('__DESTE__', kartlar)
@@ -2075,6 +2128,11 @@ if __name__ == '__main__':
         ename, ecount = build_epub(folder, no, title, sub)
         total += n
         print(f'  okuyucu/{name}  ({n} sayfa)  +  {folder}/{ename}  ({ecount} görsel)')
+    # Arsiv kitaplarinin okuma sayfasi yeniden kurulur (kalip degisiklikleri
+    # onlara da islesin), e-kitaplari ve PDF'leri ise oldugu gibi kalir.
+    for (folder, no, title, sub, glow, yf, yt) in ARSIV:
+        n, name = build_reader(folder, no, title, sub, glow, yerine=(yf, yt))
+        print(f'  okuyucu/{name}  ({n} sayfa)  [arşiv]')
     build_index()
     build_sw()
     print(f'index.html + {len(BOOKS)} okuyucu + {len(BOOKS)} EPUB, {total} sayfa toplam')

@@ -27,6 +27,9 @@ GEN = 1600          # depodaki JPEG genisligi
 # %240 yakinlastirmada gozle ayirt edilmiyor. Yavas baglantidan okuyan
 # okurlar 'metin geldi resim gelmedi' diye bildirmisti.
 KALITE = 75
+# Arsive inen kitaplar (build_web.ARSIV ile ayni). Yerlerine gelen kitap ayni
+# klasor on ekini tasidigi icin kart kapaklari 'arsiv-' on ekiyle yazilir.
+ARSIV_KLASORLER = {'kitap2.02-davulcu-ve-kurekciler'}
 
 
 def cevir(png: Path, jpg: Path) -> bool:
@@ -47,7 +50,8 @@ def kart_kapagi(folder_adi: str) -> bool:
     kalinca kart bos cikiyordu.
     """
     kaynak = DEPO / folder_adi / 'resimler' / 'GPT_Kapak.jpg'
-    hedef = DEPO / 'kapaklar' / (folder_adi.split('-')[0] + '.jpg')
+    on_ek = 'arsiv-' if folder_adi in ARSIV_KLASORLER else ''
+    hedef = DEPO / 'kapaklar' / (on_ek + folder_adi.split('-')[0] + '.jpg')
     if not kaynak.exists():
         return False
     if hedef.exists() and hedef.stat().st_mtime >= kaynak.stat().st_mtime:

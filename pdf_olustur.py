@@ -702,7 +702,15 @@ SERI_BILGI = [
 # yalnizca kendi PDF'lerinde gorunurler. 12 Aralik 2026'da 3.01a yeniden
 # uretilince onay bekleyen 2.2a ve 2.2b'nin kapaklari "Tum Maceralar"
 # sayfasina sizdi. Kitap yayimlaninca numarasi buradan silinir.
-YAYIMLANMAMIS = {"2.2a", "2.2b", "5.2", "5.3"}
+YAYIMLANMAMIS = {"2.2b", "5.2", "5.3"}
+
+# Seriden cikarilip arsive inen kitaplar. Klasorleri Drive'da ve depoda eski
+# adlariyla durur (okuma sayfasi ve PDF adresi degismesin diye), ama dizi
+# listelerine, "Tum Maceralar" sayfasina ve toplu PDF uretimine girmezler.
+# 20 Aralik 2026: Davulcu ve Kurekciler'in yerini 2.2 olarak Dort Bardak Su
+# aldi (Oguz'un karari). Iki klasor de kitap2.02- ile basladigi icin numaradan
+# klasor bulan her yer bu kumeye bakmali.
+ARSIV_KLASORLER = {"kitap2.02-davulcu-ve-kurekciler"}
 
 
 def _gorunur(no: str, current_kitap_no: str) -> bool:
@@ -780,7 +788,7 @@ def _alt_serileri_kur():
     for ad, anahtar, renk in SERI_BILGI:
         kitaplar = []
         for d in sorted(BASE_DIR.glob("kitap%s.*" % anahtar)):
-            if not d.is_dir():
+            if not d.is_dir() or d.name in ARSIV_KLASORLER:
                 continue
             seri_no, no = _klasor_no(d.name)
             if seri_no != anahtar:
@@ -814,6 +822,8 @@ def _kapak_yolu(kitap_no: str):
     maj, min_, harf = m.group(1), int(m.group(2)), m.group(3)
     pattern = f"kitap{maj}.{min_:02d}{harf}-*"
     for d in BASE_DIR.glob(pattern):
+        if d.name in ARSIV_KLASORLER:
+            continue
         p = d / "resimler" / "GPT_Kapak.png"
         if p.exists():
             return p
@@ -1172,7 +1182,7 @@ def main():
         return
 
     for kitap_dir in kitap_dirs:
-        if not kitap_dir.is_dir():
+        if not kitap_dir.is_dir() or kitap_dir.name in ARSIV_KLASORLER:
             continue
         print(f"\n[{kitap_dir.name}]")
         try:
