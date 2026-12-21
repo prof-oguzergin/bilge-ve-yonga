@@ -138,7 +138,7 @@ Bilge yan yana duran iki taş dizisine baktı.
 
 {B}"Fesleğene de naneye de dört bardak su verdik. Şişelerle iki döküş, altı tık. Bardaklarla dört döküş, dört tık," dedi Bilge.
 
-Sonra burnunu kırıştırdı.
+Sonra elini yanağına koyup düşündü.
 
 {B}"Az döküş daha çabuk biter sanmıştım. Her döküşün kaç tık sürdüğüne de bakmam gerekiyormuş!" dedi Bilge.
 
