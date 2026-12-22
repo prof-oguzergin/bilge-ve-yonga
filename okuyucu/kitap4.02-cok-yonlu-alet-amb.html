@@ -82,6 +82,29 @@ body{margin:0}
 .dl svg{width:1.15em;height:1.15em}
 .dl.vurgula{border-color:var(--glow); color:var(--glow); animation:vurgu 1.2s ease-in-out 4}
 @keyframes vurgu{50%{box-shadow:0 0 0 6px color-mix(in srgb, var(--glow) 35%, transparent)}}
+/* Ses cubugu: Dinle'ye ilk basistan sonra sayfa ile kucuk resimler arasinda
+   cikar; sayfa ekrana sigmiyorsa ekranin altina yapisir (sticky), hicbir seyin
+   ustunu ortmez.
+   Duraklat, 10 saniye geri al, ilerleme surgusu ve sure. Ust cubuk kisa
+   ekranda kayip gidiyor, ses calarken duraklatacak yer gorunmuyordu; cocuk
+   bir cumleyi kacirinca da sayfayi bastan dinlemek zorundaydi (Oguz, 22 Ara 2026). */
+.sescubuk{position:sticky; bottom:10px; z-index:40; align-self:center; margin:0 12px 4px;
+  display:flex; align-items:center; gap:.7em; padding:.45em .9em .45em .5em;
+  max-width:calc(100vw - 24px);
+  background:color-mix(in srgb, var(--ground) 90%, transparent);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border:1.5px solid var(--edge); border-radius:999px; box-shadow:0 10px 30px var(--shadow);
+  color:var(--chrome-soft); font-weight:700; font-size:clamp(.86rem,.9vw,1.1rem);
+  font-variant-numeric:tabular-nums}
+.sescubuk[hidden]{display:none}
+.sesdugme{display:inline-flex; align-items:center; justify-content:center; gap:.35em; font:inherit;
+  color:var(--chrome); background:transparent; border:1.5px solid var(--edge); border-radius:999px;
+  min-width:2.6em; height:2.6em; padding:0 .7em; cursor:pointer; transition:.18s; white-space:nowrap}
+.sesdugme:hover{border-color:var(--glow); color:var(--glow)}
+.sesdugme svg{width:1.15em; height:1.15em}
+#sesoyna{padding:0; border-color:var(--glow); color:var(--glow)}
+#sesyer{width:clamp(120px,24vw,360px); margin:0; cursor:pointer; accent-color:var(--glow)}
+#sessure{white-space:nowrap}
 
 /* Ust cubuk dar ekranda sigmiyordu ve sayfayi yatay olarak 167 piksel
    tasiriyordu. Uzun kitap adi artik kirpiliyor, indirme dugmeleri
@@ -97,6 +120,8 @@ body{margin:0}
   .count{font-size:.82rem}
   .dl{padding:.45em .7em; font-size:.82rem}
   .dl svg{width:1em; height:1em}
+  .sescubuk{align-self:stretch; margin:0 10px 4px; font-size:.82rem; gap:.5em}
+  #sesyer{flex:1 1 auto; width:auto; min-width:0}
 }
 
 /* Uzun kart (Deneme Zamanı) ortalanınca ekranın üstüne taşıyor ve o
@@ -491,6 +516,16 @@ body{margin:0}
     <button class="arrow next" id="next" aria-label="Sonraki sayfa">›</button>
   </div>
 
+  <div class="sescubuk" id="sescubuk" hidden>
+    <button class="sesdugme" id="sesoyna" title="Sesi duraklat" aria-label="Sesi duraklat">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path id="sesoynasekil" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    <button class="sesdugme sesgeri" id="sesgeri" title="10 saniye geri al" aria-label="10 saniye geri al">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/>
+        <path d="M3 4v5h5"/></svg>10 sn</button>
+    <input type="range" id="sesyer" min="0" max="1" step="0.1" value="0" aria-label="Sesin neresinde olduğun">
+    <span id="sessure">0.00 / 0.00</span>
+  </div>
   <div class="strip" id="strip"></div>
   <div class="booknav"><a class="bn prev" href="kitap4.01b-yonganin-eksi-derdi.html" title="Kitap 4.1b"><span>‹ Önceki kitap</span><b>Yonga'nın Eksi Derdi</b></a><a class="bn home" href="../index.html"><b>Tüm seri</b></a><a class="bn next" href="kitap4.03-uzun-isler-carpma-bolme.html" title="Kitap 4.3"><span>Sonraki kitap ›</span><b>Uzun İşler: Çarpma ve Bölme</b></a></div>
   <div class="hint">Oklarla veya <kbd>←</kbd> <kbd>→</kbd> tuşlarıyla gezin · alttaki küçük resimlere dokun</div>
@@ -833,6 +868,8 @@ document.addEventListener('keydown', e=>{
   // baglanti odaktayken bosluk onu calistirsin diye karisilmaz.
   const od = document.activeElement;
   const tus = od && (od.tagName==='BUTTON' || od.tagName==='A' || od.tagName==='INPUT' || od.tagName==='SELECT');
+  // Ses surgusu odaktayken ok tuslari sesi sarar, sayfayi cevirmez.
+  if(od && od.id==='sesyer' && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key)) return;
   if(e.key==='ArrowRight' || e.key==='PageDown') go(i+1);
   else if(e.key==='ArrowLeft' || e.key==='PageUp') go(i-1);
   else if(e.key===' ' && !tus){ e.preventDefault(); e.shiftKey ? go(i-1) : go(i+1); }
@@ -845,17 +882,46 @@ document.addEventListener('keydown', e=>{
 const dinleDugme = document.getElementById('dinle');
 const dinleYazi = document.getElementById('dinleyazi');
 const sesli = PAGES.some(p => p.ses);
-let calar = null, dinliyor = false;
+const sesCubuk = document.getElementById('sescubuk');
+const sesGeri = document.getElementById('sesgeri');
+const sesYer = document.getElementById('sesyer');
+const sesSure = document.getElementById('sessure');
+const sesOyna = document.getElementById('sesoyna');
+const sesOynaSekil = document.getElementById('sesoynasekil');
+let calar = null, dinliyor = false, sesAcildi = false;
+function sureYaz(s){
+  s = Math.max(0, Math.floor(s || 0));
+  return Math.floor(s/60) + '.' + String(s%60).padStart(2,'0');
+}
+function sesCiz(){
+  if(!calar || !sesCubuk) return;
+  const top = isFinite(calar.duration) ? calar.duration : 0;
+  sesYer.max = top || 1;
+  sesYer.value = Math.min(calar.currentTime || 0, top || 1);
+  sesSure.textContent = sureYaz(calar.currentTime) + ' / ' + sureYaz(top);
+}
 if(sesli && dinleDugme){
   dinleDugme.hidden = false;
   calar = new Audio();
   calar.preload = 'none';
+  ['timeupdate','loadedmetadata','durationchange','emptied','seeked'].forEach(
+    ad => calar.addEventListener(ad, sesCiz));
+  sesGeri.addEventListener('click', e=>{
+    odakBirak(e);
+    calar.currentTime = Math.max(0, (calar.currentTime || 0) - 10);
+    sesCiz();
+  });
+  sesYer.addEventListener('input', ()=>{
+    calar.currentTime = +sesYer.value;
+    sesSure.textContent = sureYaz(+sesYer.value) + ' / ' + sureYaz(isFinite(calar.duration) ? calar.duration : 0);
+  });
+  sesYer.addEventListener('pointerup', ()=> sesYer.blur());
   calar.addEventListener('ended', ()=>{
     const sonraki = PAGES.findIndex((p,k)=> k>i && p.ses);
     if(sonraki > -1){ go(sonraki); }
     else { dinliyor = false; sesDurum(); }
   });
-  dinleDugme.addEventListener('click', e=>{
+  const dinleBas = e=>{
     odakBirak(e);
     dinliyor = !dinliyor;
     if(dinliyor && !PAGES[i].ses){
@@ -863,23 +929,37 @@ if(sesli && dinleDugme){
       if(ilk > -1 && ilk !== i){ go(ilk); return; }
     }
     sesGuncelle();
-  });
+  };
+  dinleDugme.addEventListener('click', dinleBas);
+  sesOyna.addEventListener('click', dinleBas);
 }
 function sesDurum(){
   if(!dinleDugme) return;
   dinleDugme.classList.toggle('calisiyor', dinliyor);
   dinleYazi.textContent = dinliyor ? 'Duraklat' : 'Dinle';
   dinleDugme.title = dinliyor ? 'Sesi duraklat' : 'Sayfayı sesli dinle';
+  if(sesCubuk){
+    const acik = !!(sesAcildi && PAGES[i] && PAGES[i].ses);
+    sesCubuk.hidden = !acik;
+    sesOynaSekil.setAttribute('d', dinliyor ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z');
+    sesOyna.title = dinliyor ? 'Sesi duraklat' : 'Sesi sürdür';
+    sesOyna.setAttribute('aria-label', sesOyna.title);
+    sesCiz();
+  }
 }
 function sesGuncelle(){
   if(!calar) return;
   const url = PAGES[i] && PAGES[i].ses;
-  if(!dinliyor){ calar.pause(); sesDurum(); return; }
-  if(!url){ calar.pause(); sesDurum(); return; }
-  if(calar.dataset.url !== url){
+  if(dinliyor) sesAcildi = true;
+  // Cubuk acildiktan sonra duraklatilmis halde sayfa cevrilirse de cubuk
+  // o sayfanin sesini gostersin diye kaynak burada degisir.
+  if(url && sesAcildi && calar.dataset.url !== url){
+    calar.preload = 'metadata';
     calar.src = url;
     calar.dataset.url = url;
   }
+  if(!dinliyor){ calar.pause(); sesDurum(); return; }
+  if(!url){ calar.pause(); sesDurum(); return; }
   calar.play().catch(()=>{ dinliyor = false; sesDurum(); });
   sesDurum();
 }
