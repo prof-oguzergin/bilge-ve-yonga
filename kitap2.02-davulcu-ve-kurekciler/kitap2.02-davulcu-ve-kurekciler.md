@@ -126,7 +126,7 @@ Sıcak renkli, yumuşak çizgili, dijital çocuk kitabı illüstrasyonu. Yan yan
 ## Sayfa 9 — Mavi Kazandı
 
 **Metin:**
-Liman altı çekiş uzaktaydı. Mavi gemi önce vardı.
+Liman, altı çekiş uzaktaydı. Mavi gemi önce vardı.
 
 {Y}"Mavi altı saniyede altı çekiş yaptı. Kırmızının davulu on iki kez vurdu ama bu yalnız dört çekiş etti," dedi Yonga.
 
