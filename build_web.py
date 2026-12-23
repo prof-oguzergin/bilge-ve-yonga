@@ -36,7 +36,8 @@ VIDEOLAR = {
     'kitap1.10-bilgisayar-dusunmeyi-ogreniyor': '03jnMfqmQJk',
     'kitap1.11-bilgisayardan-once': 'fGS4g1zHS5s',
     'kitap2.01-uzaydaki-bilgisayar': 'NpzVxt3G79w',
-    'kitap2.02-davulcu-ve-kurekciler': 'GsSUX5Ih3bg',
+    # 2.2'nin eski videosu (GsSUX5Ih3bg) 23 Ara 2026'da kisaltilan metne uymuyor;
+    # yeni video yuklenince buraya yeni kimlik yazilir.
     'kitap2.03-dunyanin-en-hizli-mutfagi': 'wElSNXKYiNg',
     'kitap2.04-corumlu-orhan-ile-edirneli-orhan': 'kYbT65KmgyQ',
     'kitap2.05-ayakkabi-bagini-hizli-baglasan': 'Amq2nQz0ck4',
@@ -154,8 +155,8 @@ BOOKS = [
      '#0E2A54'),
     ('kitap2.01-uzaydaki-bilgisayar', '2.1', 'Uzaydaki Bilgisayar',
      'Güvenilirlik, kozmik ışınlar ve Mars’taki Curiosity', '#E08A2E'),
-    ('kitap2.02-dort-bardak-su', '2.2', 'Dört Bardak Su',
-     'Bir iş ne kadar sürer? Buyruk sayısı, BBÇ ve çevrim süresi', '#D97326'),
+    ('kitap2.02-davulcu-ve-kurekciler', '2.2', 'Davulcu ve Kürekçiler',
+     'Saati hızlı olan bilgisayar her zaman daha hızlı mıdır?', '#D97326'),
     ('kitap2.03-dunyanin-en-hizli-mutfagi', '2.3', 'Dünyanın En Hızlı Mutfağı',
      'Gecikme, işlem hacmi ve koşutluk: aşçılar gibi çekirdekler', '#C85F1F'),
     ('kitap2.04-corumlu-orhan-ile-edirneli-orhan', '2.4', "İki Orhan'ın Yarışı",
@@ -238,12 +239,14 @@ BOOKS = [
 # sayfada kitaplarin altindaki Arsiv bolumunde gorunur.
 # (klasor, eski numara, baslik, alt baslik, renk, yerine gelen klasor, yerine gelen baslik)
 # 20 Aralik 2026: Davulcu ve Kurekciler'in yerini Dort Bardak Su aldi.
+# 23 Aralik 2026: Oguz'un karariyla geri donuldu. Davulcu kisaltilip yeniden
+# 2.2 oldu, Dort Bardak Su arsive indi.
 # Iki klasor de kitap2.02- ile basliyor; kart kapagi ve kucuk resim anahtari
 # klasor on ekinden turedigi icin arsiv kitabi 'arsiv-' on ekli adlari kullanir.
 ARSIV = [
-    ('kitap2.02-davulcu-ve-kurekciler', '2.2', 'Davulcu ve Kürekçiler',
-     'Saat vuruş sıklığı, buyruk sayısı ve BBÇ', '#8A8F98',
-     'kitap2.02-dort-bardak-su', 'Dört Bardak Su'),
+    ('kitap2.02-dort-bardak-su', '2.2', 'Dört Bardak Su',
+     'Bir iş ne kadar sürer? Buyruk sayısı, BBÇ ve çevrim süresi', '#8A8F98',
+     'kitap2.02-davulcu-ve-kurekciler', 'Davulcu ve Kürekçiler'),
 ]
 ARSIV_KLASORLER = {a[0] for a in ARSIV}
 
@@ -299,6 +302,11 @@ def _damga(yol):
     except OSError:
         return ''
     return '?v=' + h
+
+
+def meraklisina_satirlari(md):
+    mm = re.search(r'## Meraklısına\s*\n(.+?)(?:\n\s*---|\Z)', md, re.S)
+    return [ln.strip() for ln in mm.group(1).split('\n') if ln.strip()] if mm else []
 
 
 def parse_book(folder, no, title, subtitle, arsiv=False):
@@ -375,6 +383,11 @@ def parse_book(folder, no, title, subtitle, arsiv=False):
                       'sorular': sorular, 'yanitlar': yanitlar,
                       'afis': DENEME_AFIS.get(folder, 'deneme-afisi-genel.jpg'),
                       'widget': DENEME_WIDGET.get(folder, '')})
+
+    # meraklisina (oykuye girmeyen denklem ve terimler; 2.2 ile geldi)
+    lines = meraklisina_satirlari(md)
+    if lines:
+        pages.append({'type': 'summary', 'title': 'Meraklısına', 'lines': lines})
     return pages
 
 
@@ -472,6 +485,10 @@ def _parse_pages_local(folder, no, title, subtitle):
         lines = [re.sub(r'^[-*+\u2022]\s+', '', ln.strip())
                  for ln in sm.group(1).strip().split('\n') if ln.strip()]
         pages.append({'kind': 'summary', 'lines': lines})
+    lines = meraklisina_satirlari(md)
+    if lines:
+        pages.append({'kind': 'summary', 'lines': lines,
+                      'title': 'Meraklısına', 'ad': 'meraklisina', 'simge': '🔎'})
     return pages
 
 
@@ -587,6 +604,8 @@ def build_epub(folder, no, title, subtitle):
             manifest.append(('cover', 'cover.xhtml', 'application/xhtml+xml', ''))
             spine.append('cover'); nav_items.append(('cover.xhtml', 'Kapak'))
         elif p['kind'] == 'summary':
+            obas = p.get('title', 'Bugün Ne Öğrendik?')
+            oad = p.get('ad', 'summary')
             lis, olcu = '', []
             for ln in p['lines']:
                 olcu.append(('p', len(ln)))
@@ -594,13 +613,13 @@ def build_epub(folder, no, title, subtitle):
                                        escape(ln)) + '</li>'
             fs = _yazi_boyu(olcu, EP_W - 150, EP_H - 190,
                             [27, 25, 23, 21, 19, 17, 15], ara=0.75)
-            body = ('<div class="sum"><h2>🎓 Bugün Ne Öğrendik?</h2>'
+            body = ('<div class="sum"><h2>' + p.get('simge', '🎓') + ' ' + obas + '</h2>'
                     '<ul style="font-size:%dpx;line-height:1.5">%s</ul>'
                     '<p class="telif">© Oğuz Ergin · Bilge ve Yonga · CC BY-NC-ND 4.0</p>'
                     '</div>' % (fs, lis))
-            files['OEBPS/summary.xhtml'] = _xhtml('Bugün Ne Öğrendik?', body).encode('utf-8')
-            manifest.append(('summary', 'summary.xhtml', 'application/xhtml+xml', ''))
-            spine.append('summary'); nav_items.append(('summary.xhtml', 'Bugün Ne Öğrendik?'))
+            files['OEBPS/' + oad + '.xhtml'] = _xhtml(obas, body).encode('utf-8')
+            manifest.append((oad, oad + '.xhtml', 'application/xhtml+xml', ''))
+            spine.append(oad); nav_items.append((oad + '.xhtml', obas))
         else:
             n = p['no']; imgcount += 1
             iid = 'img%d' % n; ihref = 'img/p%d.jpg' % n
@@ -838,6 +857,7 @@ body{margin:0}
   color:var(--chrome-soft); font-weight:700; font-size:clamp(.86rem,.9vw,1.1rem);
   font-variant-numeric:tabular-nums}
 .sescubuk[hidden]{display:none}
+.dl[hidden]{display:none}
 .sesdugme{display:inline-flex; align-items:center; justify-content:center; gap:.35em; font:inherit;
   color:var(--chrome); background:transparent; border:1.5px solid var(--edge); border-radius:999px;
   min-width:2.6em; height:2.6em; padding:0 .7em; cursor:pointer; transition:.18s; white-space:nowrap}
@@ -1467,7 +1487,7 @@ PAGES.forEach((p, idx)=>{
       + '<p class="telif">© Oğuz Ergin · Bilge ve Yonga · CC BY-NC-ND 4.0</p></div>';
   } else if(p.type==='summary'){
     const lis = p.lines.map(l=>'<li>'+l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>').join('');
-    s.innerHTML = '<div class="card"><h2>🎓 '+esc(p.title)+'</h2><ul class="slist">'+lis+'</ul>'
+    s.innerHTML = '<div class="card"><h2>'+(p.title==='Meraklısına'?'🔎':'🎓')+' '+esc(p.title)+'</h2><ul class="slist">'+lis+'</ul>'
       + '<p class="telif">© Oğuz Ergin · Bilge ve Yonga · CC BY-NC-ND 4.0</p></div>';
   } else {
     s.innerHTML = '<div class="spread"><div class="art"><img src="'+p.img+'" alt="Sayfa '+p.no+'"'+lz+'></div>'
@@ -1479,7 +1499,7 @@ PAGES.forEach((p, idx)=>{
 
   const t = document.createElement('button');
   t.className = 'thumb' + ((p.type==='summary'||p.type==='deneme')?' sum':'');
-  if(p.type==='summary'){ t.innerHTML = '🎓'; }
+  if(p.type==='summary'){ t.innerHTML = (p.title==='Meraklısına'?'🔎':'🎓'); }
   else if(p.type==='deneme'){ t.innerHTML = '✏️'; }
   else { t.innerHTML = '<img src="'+p.thumb+'" alt="" loading="lazy" decoding="async"><span class="n">'
       +(p.type==='cover'?'K':p.no)+'</span>'; }

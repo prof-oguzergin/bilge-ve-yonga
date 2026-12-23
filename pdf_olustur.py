@@ -141,6 +141,12 @@ def parse_md(md_path: Path):
             line = re.sub(r"\*\*(.+?)\*\*", r"\1", line)
             deneme_lines.append(line)
 
+    # "Meraklısına" bölümü (öyküye girmeyen denklem ve terimler; 2.2 ile geldi)
+    merak = re.search(r"## Meraklısına\n(.*?)(?=^---|\Z)", text, re.DOTALL | re.MULTILINE)
+    if merak:
+        meta["merak"] = [re.sub(r"\*\*(.+?)\*\*", r"\1", l.strip())
+                         for l in merak.group(1).splitlines() if l.strip()]
+
     # "Bugün Ne Öğrendik?" bölümünü ara
     ogrendik_match = re.search(r"## Bugün Ne Öğrendik\?\n(.*?)(?=^---|\Z)",
                                 text, re.DOTALL | re.MULTILINE)
@@ -710,7 +716,8 @@ YAYIMLANMAMIS = {"2.2b", "5.2", "5.3"}
 # 20 Aralik 2026: Davulcu ve Kurekciler'in yerini 2.2 olarak Dort Bardak Su
 # aldi (Oguz'un karari). Iki klasor de kitap2.02- ile basladigi icin numaradan
 # klasor bulan her yer bu kumeye bakmali.
-ARSIV_KLASORLER = {"kitap2.02-davulcu-ve-kurekciler"}
+# 23 Aralik 2026: geri donuldu; Davulcu yeniden 2.2, Dort Bardak Su arsivde.
+ARSIV_KLASORLER = {"kitap2.02-dort-bardak-su"}
 
 
 def _gorunur(no: str, current_kitap_no: str) -> bool:
@@ -1131,6 +1138,11 @@ def build_pdf(kitap_dir: Path):
     deneme = meta.get("deneme")
     if deneme:
         draw_ogrendik_page(c, deneme, "Deneme Zamanı")
+        c.showPage()
+
+    # ── "Meraklısına" sayfası ──
+    if meta.get("merak"):
+        draw_ogrendik_page(c, meta["merak"], "Meraklısına")
         c.showPage()
 
     # ── Seri kitaplar sayfası (mevcut alt seri) ──

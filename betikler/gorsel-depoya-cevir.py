@@ -29,7 +29,7 @@ GEN = 1600          # depodaki JPEG genisligi
 KALITE = 75
 # Arsive inen kitaplar (build_web.ARSIV ile ayni). Yerlerine gelen kitap ayni
 # klasor on ekini tasidigi icin kart kapaklari 'arsiv-' on ekiyle yazilir.
-ARSIV_KLASORLER = {'kitap2.02-davulcu-ve-kurekciler'}
+ARSIV_KLASORLER = {'kitap2.02-dort-bardak-su'}
 
 
 def cevir(png: Path, jpg: Path) -> bool:
