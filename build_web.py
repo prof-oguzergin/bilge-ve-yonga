@@ -45,6 +45,7 @@ VIDEOLAR = {
     'kitap2.08-gustafsonun-bahcesi': 'F9BdtZypXqk',
     'kitap2.09-dar-gecit': '_HmVUeioiUg',
     'kitap2.10-kim-daha-hizli': 'stpz2F8eFxA',
+    'kitap3.01a-dedigimi-yap': 'Yc1blO7mzAU',
 }
 
 
@@ -2026,7 +2027,10 @@ CILTLER = {
           'play': 'https://play.google.com/store/books/details?id=cysREgAAQBAJ'},
     '3': {'doi': '10.5281/zenodo.21725978', 'kayit': 21936988, 'isbn': '978-625-90813-1-1',
           'dosya': 'Bilge ve Yonga - Cilt 3 - Buyrukların Dünyası.pdf',
-          'sayfa': 217, 'mb': 38},
+          'sayfa': 217, 'mb': 38,
+          # Cildin oynatma listesi (23 Ara 2026).
+          'dizi': 'https://www.youtube.com/playlist?list=PLC5sL6cmdtyg',
+          'dizi_ad': 'Buyrukların Dünyası'},
     '4': {'doi': '10.5281/zenodo.21854810', 'kayit': 21937158, 'isbn': '978-625-90813-2-8',
           'dosya': 'Bilge ve Yonga - Cilt 4 - İşlemcinin İçi.pdf',
           'sayfa': 225, 'mb': 43},
