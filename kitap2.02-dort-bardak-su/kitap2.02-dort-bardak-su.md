@@ -65,7 +65,7 @@ Bilge ilk şişeyi kaptı.
 {B}"Fesleğeni şişelerle sularım! İki şişe, iki döküş. Bardaklarla dört kere uğraşmam gerekir. Şişeler kesin daha çabuk biter!" dedi Bilge.
 
 **Resim:**
-Sıcak renkli, yumuşak çizgili, dijital suluboya tarzında çocuk kitabı illüstrasyonu. Bilge dolu bir şişeyi iki eliyle tutmuş, fesleğen saksısının üstünde eğmeye hazırlanıyor. Yüzünde kendinden emin, hınzır bir gülümseme. Masada bir dolu şişe ve tek sıra hâlinde dört dolu bardak bekliyor. Anne masanın yanında, avucunda çakıl taşları, önünde boş, yuvarlak küçük bir tabak. Yonga (gövdesi saçıyla birlikte Bilge'nin başı kadar) masanın kenarında süzülüyor. Henüz su akmıyor. Yazı, rakam ya da işaret yok.
+Sıcak renkli, yumuşak çizgili, dijital suluboya tarzında çocuk kitabı illüstrasyonu. Bilge dolu bir şişeyi iki eliyle tutmuş, fesleğen saksısının üstünde eğmeye hazırlanıyor. Fesleğen susuz, sapları ve yaprakları sarkık. Yüzünde kendinden emin, hınzır bir gülümseme. Masada bir dolu şişe ve tek sıra hâlinde dört dolu bardak bekliyor. Anne masanın yanında, avucunda çakıl taşları, önünde boş, yuvarlak küçük bir tabak. Yonga (gövdesi saçıyla birlikte Bilge'nin başı kadar) masanın kenarında süzülüyor. Henüz su akmıyor. Yazı, rakam ya da işaret yok.
 
 ---
 
@@ -85,7 +85,7 @@ Tık! Üçüncü eğişte şişe sonunda boşaldı.
 Annesi masaya üç taş dizmişti.
 
 **Resim:**
-Sıcak renkli, yumuşak çizgili, dijital suluboya tarzında çocuk kitabı illüstrasyonu. Yakın plan. Bilge şişeyi fesleğenin toprağına doğru eğmiş. Şişenin dar ağzından ince bir su akıyor, şişenin içinde yukarı doğru yükselen iri hava kabarcıkları görülüyor. Şişede az su kalmış. Yonga (gövdesi saçıyla birlikte Bilge'nin başı kadar) dikkatle tık sayıyor. Arka planda anne, masanın kenarına yan yana üç çakıl taşı dizmiş. Taşlar birbirine değmiyor ve kolayca sayılıyor. Yazı, rakam ya da işaret yok.
+Sıcak renkli, yumuşak çizgili, dijital suluboya tarzında çocuk kitabı illüstrasyonu. Yakın plan. Bilge şişeyi fesleğenin toprağına doğru eğmiş. Şişenin dar ağzından ince bir su akıyor. Hava kabarcıkları yalnızca suyun içinde, boyundan su yüzeyine doğru yükseliyor, suyun üstündeki boşlukta kabarcık yok. Fesleğen toparlanmaya başlamış. Yonga (gövdesi saçıyla birlikte Bilge'nin başı kadar) dikkatle tık sayıyor. Arka planda anne, masanın kenarına yan yana üç çakıl taşı dizmiş. Taşlar birbirine değmiyor ve kolayca sayılıyor. Yazı, rakam ya da işaret yok.
 
 ---
 
@@ -219,7 +219,7 @@ Bilge bir an düşündü.
 **Saniyede 1 tık olunca her tık 1 saniye sürer. Saniyede 2 tık olunca her tık yarım saniye sürer.**
 
 **Resim:**
-Sıcak renkli, yumuşak çizgili, dijital suluboya tarzında çocuk kitabı illüstrasyonu. Yonga'nın (gövdesi saçıyla birlikte Bilge'nin başı kadar) önünde havada iki renkli şerit alt alta duruyor. İki şeridin boyu tam aynı. Üstteki şerit tek parça, ortasında bir iri mavi nokta var. Alttaki şerit ortadan iki eşit parçaya bölünmüş, her parçada bir iri mavi nokta var, toplam iki nokta. Bilge alttaki iki parçayı parmağıyla gösteriyor. Masada iki dolu şişe bekliyor, arkada kırmızı çiçekli sardunya. Saat kadranı, yazı, rakam ya da işaret yok.
+Sıcak renkli, yumuşak çizgili, dijital suluboya tarzında çocuk kitabı illüstrasyonu. Bilge masanın arkasında, belinden yukarısı görünüyor. Yonga'nın (gövdesi saçıyla birlikte Bilge'nin başı kadar) yanında havada iki renkli şerit alt alta duruyor. İki şeridin boyu tam aynı. Üstteki şerit tek parça, ortasında bir iri mavi nokta var. Alttaki şerit ortadan iki eşit parçaya bölünmüş, her parçada bir iri mavi nokta var, toplam iki nokta. Bilge alttaki iki parçayı parmağıyla gösteriyor. Masada iki dolu şişe bekliyor, sağda henüz sulanmamış, çiçekleri hafif sarkık kırmızı sardunya. Saat kadranı, yazı, rakam ya da işaret yok.
 
 ---
 
