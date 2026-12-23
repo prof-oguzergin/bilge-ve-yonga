@@ -156,7 +156,7 @@ BOOKS = [
     ('kitap2.01-uzaydaki-bilgisayar', '2.1', 'Uzaydaki Bilgisayar',
      'Güvenilirlik, kozmik ışınlar ve Mars’taki Curiosity', '#E08A2E'),
     ('kitap2.02-davulcu-ve-kurekciler', '2.2', 'Davulcu ve Kürekçiler',
-     'Saati hızlı olan bilgisayar her zaman daha hızlı mıdır?', '#D97326'),
+     'Bir iş ne kadar sürer? Buyruk sayısı, BBÇ ve çevrim süresi', '#D97326'),
     ('kitap2.03-dunyanin-en-hizli-mutfagi', '2.3', 'Dünyanın En Hızlı Mutfağı',
      'Gecikme, işlem hacmi ve koşutluk: aşçılar gibi çekirdekler', '#C85F1F'),
     ('kitap2.04-corumlu-orhan-ile-edirneli-orhan', '2.4', "İki Orhan'ın Yarışı",

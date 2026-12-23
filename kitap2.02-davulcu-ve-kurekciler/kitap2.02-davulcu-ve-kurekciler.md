@@ -2,7 +2,7 @@
 
 **Seri:** Bilgisayar Mimarisi Serisi — Alt Seri 2: Hız ve Güç — Kitap 2.2
 **Yaş grubu:** 7 yaş ve üstü
-**Ana tema:** Buyruk ve çevrim. Saati hızlı olan bilgisayar her zaman daha hızlı değildir, bir buyruğun kaç çevrim sürdüğü de önemlidir. BBÇ ve süre denklemi yalnız sondaki Meraklısına sayfasında
+**Ana tema:** Bir iş ne kadar sürer? Buyruk sayısı, buyruk başına çevrim (BBÇ) ve çevrim süresi. Süre denklemi ve ortalama hesabı sondaki Meraklısına sayfasında
 **Karakterler:** Bilge (8 yaşında, kıvırcık kahverengi saçlı, gözlüklü kız), Yonga (küçük, yuvarlak, mavi-gümüş renkli sevimli robot)
 
 ---
@@ -116,7 +116,7 @@ Kırmızının kürekleri çok ağırdı. Güm, güm, güm! Ancak bir çekiş.
 
 {Y}"Her çekişte iki gemi de aynı kadar ilerliyor," dedi Yonga.
 
-{B}"Kırmızının davulu hızlı ama çekişleri yavaş!" dedi Bilge.
+{B}"Kırmızının davulu hızlı ama çekiş başına üç vuruş düşüyor. Mavide yalnız bir!" dedi Bilge.
 
 **Resim:**
 Sıcak renkli, yumuşak çizgili, dijital çocuk kitabı illüstrasyonu. Yan yana iki pano var. Solda kırmızı geminin üç kürekçisi çok kalın ve ağır kürekleri ter içinde çekiyor, üstlerinde üç davul var. Sağda mavi geminin üç kürekçisi ince kürekleri gülümseyerek çekiyor, üstlerinde bir davul var. Bilge şaşkın, Yonga ağır küreği gösteriyor. Resimde yazı ve rakam yok.
@@ -126,7 +126,7 @@ Sıcak renkli, yumuşak çizgili, dijital çocuk kitabı illüstrasyonu. Yan yan
 ## Sayfa 9 — Mavi Kazandı
 
 **Metin:**
-Mavi gemi limana önce vardı.
+Liman altı çekiş uzaktaydı. Mavi gemi önce vardı.
 
 {Y}"Mavi altı saniyede altı çekiş yaptı. Kırmızının davulu on iki kez vurdu ama bu yalnız dört çekiş etti," dedi Yonga.
 
@@ -144,7 +144,7 @@ Sıcak renkli, yumuşak çizgili, dijital çocuk kitabı illüstrasyonu. Mavi ge
 
 {B}"Buyruk da kürek çekmek gibi!" dedi Bilge.
 
-{Y}"Evet. Aynı buyruğu kimi bilgisayar bir çevrimde bitirir, kimi üç çevrimde," dedi Yonga.
+{Y}"Evet. Kimi buyruk kısa, kimi uzun sürer. Buyruk başına ortalama kaç çevrim düştüğüne **BBÇ** denir," dedi Yonga.
 
 **Resim:**
 Sıcak renkli, yumuşak çizgili, dijital çocuk kitabı illüstrasyonu. Solda kadırga, sağda bilgisayar var. Davulcudan saate, kürekçiden çarka, kürekten üç davula birer ok gidiyor. Bilge ile Yonga ortada duruyor. Resimde yazı ve rakam yok.
@@ -156,7 +156,7 @@ Sıcak renkli, yumuşak çizgili, dijital çocuk kitabı illüstrasyonu. Solda k
 **Metin:**
 Bilge kapıda durdu.
 
-{B}"Artık bir bilgisayarın yalnız saatine bakmam. Bir işi kaç vuruşta bitirdiğini de sorarım," dedi Bilge.
+{B}"Bir bilgisayar işini ne kadar sürede bitirir? Artık üç şey sorarım. Kaç buyruk var? Buyruk başına kaç çevrim düşüyor? Bir çevrim ne kadar sürüyor?" dedi Bilge.
 
 **Resim:**
 Sıcak renkli, yumuşak çizgili, dijital çocuk kitabı illüstrasyonu. Bilge müzenin kapısında, sırt çantasıyla. Yonga omzunun arkasında. Arkada kadırga ve ışıldayan küçük davul ve kürek simgeleri görünüyor. Resimde yazı ve rakam yok.
@@ -181,9 +181,9 @@ Sıcak renkli, yumuşak çizgili, dijital çocuk kitabı illüstrasyonu. Bilge y
 
 🚣 **Buyruk**, bilgisayara verilen tek bir iştir. Kürek çekmek de bir buyruk gibiydi.
 
-⏱️ Kimi buyruk bir çevrimde biter, kimi daha uzun sürer.
+⏱️ Kimi buyruk kısa, kimi uzun sürer. Buyruk başına ortalama kaç çevrim düştüğüne **BBÇ** denir.
 
-🔵 Saati hızlı olan bilgisayar her zaman daha hızlı değildir. Bir işin kaç çevrim sürdüğüne de bakmak gerekir.
+🔵 Saati hızlı olan bilgisayar her zaman daha hızlı değildir. Üç şey sorarız. Kaç buyruk var? Buyruk başına kaç çevrim düşüyor? Bir çevrim ne kadar sürüyor?
 
 ---
 
@@ -211,9 +211,11 @@ Mühendisler bir işin ne kadar süreceğini üç sayıyı çarparak bulur.
 
 **Süre = Buyruk Sayısı × BBÇ × Çevrim Süresi**
 
-**BBÇ**, buyruk başına çevrim demektir. Bir buyruğun ortalama kaç çevrim sürdüğünü gösterir. **Çevrim süresi** ise bir çevrimin kaç saniye sürdüğüdür.
+**BBÇ**, buyruk başına çevrim demektir. Toplam çevrim sayısı buyruk sayısına bölünerek bulunur. **Çevrim süresi** ise bir çevrimin kaç saniye sürdüğüdür.
 
-Limana varmak için iki geminin de altı çekiş yapması gereksin.
+Üç buyruk ikişer, üç buyruk dörder çevrim sürsün. Toplam 18 çevrim eder. 18 ÷ 6 = 3, BBÇ 3 olur.
+
+Limana varmak için iki geminin de altı çekiş yapması gerekiyordu.
 
 Mavi gemide her çekiş bir vuruş, her vuruş bir saniye sürer. 6 × 1 × 1 = 6 saniye eder.
 
