@@ -156,7 +156,11 @@ Sıcak renkli, yumuşak çizgili, dijital çocuk kitabı illüstrasyonu. Solda k
 **Metin:**
 Bilge kapıda durdu.
 
-{B}"Bir bilgisayar işini ne kadar sürede bitirir? Artık üç şey sorarım. Kaç buyruk var? Buyruk başına kaç çevrim düşüyor? Bir çevrim ne kadar sürüyor?" dedi Bilge.
+{B}"Demek bilgisayarın davulu hızlı vursa da kürekleri ağırsa programlar yavaş çalışabilir," dedi Bilge.
+
+{Y}"Tıpkı kırmızı gemi gibi!" dedi Yonga.
+
+{B}"Bir işin ne kadar süreceğini bulmak için artık üç şey sorarım. Kaç buyruk var? Buyruk başına kaç çevrim düşüyor? Bir çevrim ne kadar sürüyor?" dedi Bilge.
 
 **Resim:**
 Sıcak renkli, yumuşak çizgili, dijital çocuk kitabı illüstrasyonu. Bilge müzenin kapısında, sırt çantasıyla. Yonga omzunun arkasında. Arkada kadırga ve ışıldayan küçük davul ve kürek simgeleri görünüyor. Resimde yazı ve rakam yok.
@@ -217,6 +221,6 @@ Mühendisler bir işin ne kadar süreceğini üç sayıyı çarparak bulur.
 
 Limana varmak için iki geminin de altı çekiş yapması gerekiyordu.
 
-Mavi gemide her çekiş bir vuruş, her vuruş bir saniye sürer. 6 × 1 × 1 = 6 saniye eder.
+Mavi gemide her çekiş bir vuruş sürer, iki vuruş arası da bir saniyedir. 6 × 1 × 1 = 6 saniye eder.
 
-Kırmızı gemide her çekiş üç vuruş, her vuruş yarım saniye sürer. 6 × 3 × 0,5 = 9 saniye eder.
+Kırmızı gemide her çekiş üç vuruş sürer, iki vuruş arası da yarım saniyedir. 6 × 3 × 0,5 = 9 saniye eder.
