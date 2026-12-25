@@ -313,6 +313,11 @@ def cilt_uret(seri, cilt_adi, doi='', isbn=''):
             po.draw_ogrendik_page(c, meta['deneme'], 'Deneme Zamanı')
             c.showPage()
             sayfa += 1
+        # Oykuye girmeyen denklem ve terimler (2.2 ile geldi, 25 Ara 2026).
+        if meta.get('merak'):
+            po.draw_ogrendik_page(c, meta['merak'], 'Meraklısına')
+            c.showPage()
+            sayfa += 1
 
     yer_imi('seriler', 'Bütün seriler')
     po.draw_seriler_ozet_page(c, kl[0][1])

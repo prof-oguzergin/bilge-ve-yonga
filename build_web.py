@@ -36,8 +36,8 @@ VIDEOLAR = {
     'kitap1.10-bilgisayar-dusunmeyi-ogreniyor': '03jnMfqmQJk',
     'kitap1.11-bilgisayardan-once': 'fGS4g1zHS5s',
     'kitap2.01-uzaydaki-bilgisayar': 'NpzVxt3G79w',
-    # 2.2'nin eski videosu (GsSUX5Ih3bg) 23 Ara 2026'da kisaltilan metne uymuyor;
-    # yeni video yuklenince buraya yeni kimlik yazilir.
+    # 2.2: sürüm 1.4'ün videosu (25 Ara 2026); eskisi GsSUX5Ih3bg kanalda gizli.
+    'kitap2.02-davulcu-ve-kurekciler': '7qR7m7U5nFs',
     'kitap2.03-dunyanin-en-hizli-mutfagi': 'wElSNXKYiNg',
     'kitap2.04-corumlu-orhan-ile-edirneli-orhan': 'kYbT65KmgyQ',
     'kitap2.05-ayakkabi-bagini-hizli-baglasan': 'Amq2nQz0ck4',
